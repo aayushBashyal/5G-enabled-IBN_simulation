@@ -2,17 +2,30 @@
 
 An OMNeT++ simulation of a single 5G cell with a gNB, UPF, and UDP server. The `Normal` scenario has five legitimate UEs. The `DDoSAttack` scenario adds three simulated attacker UEs. The repository contains the network model, experiment settings, and telemetry bridge.
 
-## Build and run
+## Run on a new computer
 
-Use a Linux x86-64 machine with Docker and Internet access for the first build. For Qtenv, use a local X11 or XWayland session with `xauth`. No host OMNeT++ installation is required.
+These steps are for Linux x86-64. The Docker build downloads and compiles OMNeT++ 6.3.0, INET 4.5.4, and Simu5G 1.4.5 inside the image. The first build needs Internet access and takes several minutes. You can reuse the image for later runs.
+
+1. Install [Docker Engine for your Linux distribution](https://docs.docker.com/engine/install/) and check that it works with `docker run --rm hello-world`. If Docker reports a permission error, follow its [Linux post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/).
+2. Copy the project folder to the new computer, or clone it if you have a Git remote. You can skip the generated `results/` directory when transferring the folder.
+3. Open a terminal in the project folder. Build the image and run a five-second check of the `Normal` scenario:
 
 ```bash
 ./simulate build
 ./simulate cli Normal --limit 5s
+```
+
+Each launch creates a new directory under `results/` for OMNeT++ scalar and vector outputs. To run the full DDoS scenario in the terminal, use `./simulate cli DDoSAttack`. The configured run lasts 1,500 simulated seconds, and the traffic apps stop at 295 simulated seconds.
+
+### Watch the simulation in Qtenv
+
+Open a terminal in a local X11 or XWayland desktop session with `xauth` installed. On Ubuntu, install it with `sudo apt install xauth`.
+
+```bash
 ./simulate gui DDoSAttack
 ```
 
-The first build downloads and compiles the dependencies. Each launch writes OMNeT++ scalar and vector results under a new folder in `results/`. Omit `--limit` to use the configured 1,500 simulated seconds. The traffic apps are configured to stop at 295 simulated seconds. In Qtenv, use **F4** to step, **F5** to animate, and **F8** to pause.
+In Qtenv, use **F4** to step through one event, **F5** to run with animation, and **F8** to pause. Use `./simulate gui Normal` to watch the regular traffic scenario. The Python collector is only needed when you want to export training data.
 
 ## Collect data with the existing Python project
 
