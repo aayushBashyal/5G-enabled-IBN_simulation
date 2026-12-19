@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+image=5g-enabled-ibn-simulation:local
+
+usage() {
+    cat <<'EOF'
+Usage:
+  ./simulate build
+  ./simulate cli [Normal|DDoSAttack] [--limit TIME] [--telemetry]
+  ./simulate gui [Normal|DDoSAttack] [--limit TIME] [--telemetry]
+
+The default scenario is Normal. --limit 5s is useful for a short check.
+--telemetry makes the simulation's UDP stream available to a host collector.
+EOF
+}
+
+mode=${1:---help}
+case "$mode" in
+    help|-h|--help) usage; exit 0 ;;
+    build)
+        if (( $# != 1 )); then usage >&2; exit 2; fi
+        exec docker build --tag "$image" "$repo_dir"
+        ;;
+    cli|gui) shift ;;
+    *) usage >&2; exit 2 ;;
+esac
+
+scenario=Normal
+case "${1:-}" in
+    Normal|DDoSAttack) scenario=$1; shift ;;
+esac
+
+network=none
+simulation_args=()
+while (( $# )); do
+    case "$1" in
+        --telemetry) network=host; shift ;;
+        --limit)
+            if (( $# < 2 )) || [[ $2 == --* ]]; then usage >&2; exit 2; fi
+            simulation_args+=("--sim-time-limit=$2")
+            shift 2
+            ;;
+        *) usage >&2; exit 2 ;;
+    esac
+done
+
+ui=Cmdenv
+gui_args=()
+if [[ $mode == gui ]]; then
+    if [[ -z ${DISPLAY:-} ]] || ! command -v xauth >/dev/null; then
+        echo 'Run from a Linux desktop terminal with X11 or XWayland and xauth.' >&2
+        exit 1
+    fi
+    ui=Qtenv
+    auth_file=$(mktemp)
+    trap 'rm -f -- "$auth_file"' EXIT
+    xauth -i nlist "$DISPLAY" | sed 's/^..../ffff/' | xauth -f "$auth_file" nmerge -
+    if [[ ! -s $auth_file ]]; then
+        echo "No X11 authorization found for DISPLAY=$DISPLAY." >&2
+        exit 1
+    fi
+    gui_args=(
+        --env DISPLAY --env QT_QPA_PLATFORM=xcb --env XAUTHORITY=/tmp/sim.xauth
+        --mount type=bind,src=/tmp/.X11-unix,dst=/tmp/.X11-unix,readonly
+        --mount "type=bind,src=$auth_file,dst=/tmp/sim.xauth,readonly"
+    )
+fi
+
+mkdir -p -- "$repo_dir/results"
+output=$(mktemp -d "$repo_dir/results/$scenario-XXXXXXXX")
+echo "Results: $output"
+
+docker run --rm --init --network "$network" \
+    --user "$(id -u):$(id -g)" \
+    --env HOME=/tmp \
+    --mount "type=bind,src=$output,dst=/workspace/RL_5G_AttackMitigation/simulations/results" \
+    "${gui_args[@]}" \
+    "$image" -u "$ui" -c "$scenario" -r 0 -f omnetpp.ini "${simulation_args[@]}"

@@ -1,0 +1,11 @@
+/results/
+/simulations/results/
+/out/
+*.o
+*.so
+*.sca
+*.vec
+*.vci
+*.elog
+*.core
+__pycache__/
