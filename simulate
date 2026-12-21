@@ -8,11 +8,13 @@ usage() {
     cat <<'EOF'
 Usage:
   ./simulate build
-  ./simulate cli [Normal|DDoSAttack] [--limit TIME] [--telemetry]
-  ./simulate gui [Normal|DDoSAttack] [--limit TIME] [--telemetry]
+  ./simulate cli|gui [Normal|DDoSAttack] [--limit TIME] [--telemetry]
+  ./simulate cli|gui Phase1 [--limit TIME] [--seed N] [--interval TIME]
+                           [--profile evaluation|training|debug]
 
 The default scenario is Normal. --limit 5s is useful for a short check.
---telemetry makes the simulation's UDP stream available to a host collector.
+Phase1 defaults to evaluation, seed 0 and a 1s observation interval.
+Only the original scenarios support --telemetry for a host collector.
 EOF
 }
 
@@ -29,14 +31,43 @@ esac
 
 scenario=Normal
 case "${1:-}" in
-    Normal|DDoSAttack) scenario=$1; shift ;;
+    Normal|DDoSAttack|Phase1) scenario=$1; shift ;;
 esac
 
 network=none
+config=$scenario
+ini=omnetpp.ini
+if [[ $scenario == Phase1 ]]; then ini=phase1.ini; fi
 simulation_args=()
 while (( $# )); do
     case "$1" in
-        --telemetry) network=host; shift ;;
+        --telemetry)
+            if [[ $scenario == Phase1 ]]; then usage >&2; exit 2; fi
+            network=host
+            shift
+            ;;
+        --profile|--seed|--interval)
+            if [[ $scenario != Phase1 || $# -lt 2 ]]; then usage >&2; exit 2; fi
+            case "$1" in
+                --profile)
+                    case "$2" in
+                        evaluation) config=Phase1 ;;
+                        training) config=Phase1Training ;;
+                        debug) config=Phase1Debug ;;
+                        *) usage >&2; exit 2 ;;
+                    esac
+                    ;;
+                --seed)
+                    if [[ ! $2 =~ ^[0-9]+$ ]]; then usage >&2; exit 2; fi
+                    simulation_args+=("--seed-set=$2")
+                    ;;
+                --interval)
+                    if [[ ! $2 =~ ^[0-9]+([.][0-9]+)?(s|ms|us)$ ]]; then usage >&2; exit 2; fi
+                    simulation_args+=("--*.recorder.interval=$2")
+                    ;;
+            esac
+            shift 2
+            ;;
         --limit)
             if (( $# < 2 )) || [[ $2 == --* ]]; then usage >&2; exit 2; fi
             simulation_args+=("--sim-time-limit=$2")
@@ -69,7 +100,7 @@ if [[ $mode == gui ]]; then
 fi
 
 mkdir -p -- "$repo_dir/results"
-output=$(mktemp -d "$repo_dir/results/$scenario-XXXXXXXX")
+output=$(mktemp -d "$repo_dir/results/$config-XXXXXXXX")
 echo "Results: $output"
 
 docker run --rm --init --network "$network" \
@@ -77,4 +108,4 @@ docker run --rm --init --network "$network" \
     --env HOME=/tmp \
     --mount "type=bind,src=$output,dst=/workspace/RL_5G_AttackMitigation/simulations/results" \
     "${gui_args[@]}" \
-    "$image" -u "$ui" -c "$scenario" -r 0 -f omnetpp.ini "${simulation_args[@]}"
+    "$image" -u "$ui" -c "$config" -r 0 -f "$ini" "${simulation_args[@]}"
