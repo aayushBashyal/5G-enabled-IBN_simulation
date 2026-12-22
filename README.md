@@ -14,6 +14,8 @@ Can a controller reduce overload while protecting legitimate users, including bu
 
 ## Quick start
 
+Keep the two checkouts side by side. This repository runs the network and generates traffic. `5G-enabled-IBN_code` verifies the raw runs and builds the analysis tables. If the code checkout is elsewhere, set `IBN_CODE_DIR` to its absolute path. The launcher uses its `.venv` when available, otherwise the current Python interpreter.
+
 Use Linux x86-64 with Git, Python 3.10+ and [Docker Engine](https://docs.docker.com/engine/install/). Run commands from the repository root. The first build needs internet access. Rebuild after changing simulator sources or configuration.
 
 ```bash
@@ -22,6 +24,8 @@ Use Linux x86-64 with Git, Python 3.10+ and [Docker Engine](https://docs.docker.
 ```
 
 Look for `Verified analysis` in the terminal. Open the printed directory and read `totals.csv` for packet counts and `7-mixed/services.csv` for one-second measurements. Each invocation creates a new experiment under `results/`.
+
+To generate data independently, add `--simulate-only`. Without the code checkout the simulator also stops after export. To analyze saved runs later, use `./simulate phase2 --analyze results/Phase2-XXXXXXXX` with your experiment folder. See the [handoff between repositories](phase2/README.md#two-repositories).
 
 For the full comparison, run the 12 development simulations. This takes longer and uses several GB. Reduce `--jobs` to run fewer simulations concurrently.
 

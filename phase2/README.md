@@ -10,11 +10,11 @@
 
 ### Ekchoti kasari chalaune?
 
-Repository root bata Docker, Git ra Python 3.10+ use garne. Phase 2 ra 2B le eutai image use garchhan.
+Simulation repository root bata Docker, Git ra Python 3.10+ use garne. Phase 2 ra 2B le eutai image use garchhan. Analysis ko lagi [code repo](#two-repositories) pani chahinchha.
 
 ```bash
 ./simulate build Phase2
-python3 -m unittest phase2.test_phase2 phase2.test_phase2b
+python3 -m unittest phase2.test_workload
 ./simulate phase2b --seed 7 --scenario flash --seconds 15
 ```
 
@@ -149,7 +149,7 @@ Use Linux, Docker, Git and Python 3.10+ with the standard library. Run from the 
 
 ```bash
 ./simulate build Phase2
-python3 -m unittest phase2.test_phase2
+python3 -m unittest phase2.test_workload
 ./simulate phase2 --seed 7 --scenario mixed --seconds 16
 ./simulate phase2 --seed 0 --scenario all --profile training
 ./simulate phase2 --pilot --jobs 4
@@ -158,6 +158,21 @@ python3 -m unittest phase2.test_phase2
 The default is one mixed 300-second run, seed 0, evaluation profile and one worker. The pilot fixes seeds 0–2 and four scenarios. Worker count changes concurrency only. Each run adds a 2 s drain. Use at least 10 s of traffic for a complete observation history. Short runs exercise the pipeline and may contain few or zero complete attack windows. Allow several GB for the full evaluation pilot.
 
 Use `--simulate-only` to defer extraction. Reprocess an experiment with `./simulate phase2 --analyze results/Phase2-XXXXXXXX`, substituting the directory printed by the launcher. The analysis is published after all checks pass. A repeat creates a new analysis directory. Inspect a failed run's `simulation.log` and rerun that seed with `--scenario all` for a fresh matched family.
+
+## Two repositories
+
+`5G-enabled-IBN_simulation` le traffic generate garchha, network chalauchha ra raw results save garchha. `5G-enabled-IBN_code` le saved data verify garera analysis tables banauchha. Duita folder side by side rakhe launcher le code repo aafai khojchha. Aru thau ma rakhe `IBN_CODE_DIR` set garne.
+
+To transfer an experiment, keep the whole experiment folder together. New runs include `exchange.json`. To prepare older runs, use the matching workload generator in the simulation checkout. Replace `EXPERIMENT` with the actual folder name.
+
+```bash
+python3 -m phase2.export results/EXPERIMENT
+cd ../5G-enabled-IBN_code
+python3 -m unittest discover
+python3 -m ibn ../5G-enabled-IBN_simulation/results/EXPERIMENT
+```
+
+The code repo can read an exported experiment without Docker or the simulation checkout. Schema v1 ties the manifest and schedule to their SHA-256 hashes. The analysis checks packet roles against the original workload digests. Keep the export, timestamps and ground truth outside model inputs.
 
 ## Technical reference
 
@@ -195,11 +210,13 @@ Each run directory contains a manifest with run ID, seed, split, configuration, 
 | Location | Contents |
 |---|---|
 | `traffic_schedule.json` | Realized intervals, source sets, proportions and expected load by event |
+| `exchange.json` | Schema version, manifest and schedule hashes, and one role per planned UDP packet in each input file, including unsent frames |
+| `analysis/provenance.json` | Simulation and analysis Git revisions and input manifest hashes |
 | `input/`, `packets.csv`, `link.csv` | Replay inputs, per-packet simulator events and PPP state changes for reconciliation. Time unit is ns. A missing packet event is −1. |
 | `analysis/<run>/observations.csv` | Causal router measurements for complete histories, with no metadata columns |
 | `observation_keys.csv` | Corresponding UE, service and second in the same row order. Keep keys outside learned inputs. |
 | `ground_truth.csv` | Exposure fractions plus legitimate and overload packet counts by UE, service and send second |
-| `packet_truth.csv.gz` | Evaluation/debug packet role, sequence, sender and active-source status at send time. The training profile regenerates these labels during extraction. |
+| `packet_truth.csv.gz` | Evaluation/debug packet role, sequence, sender and active-source status at send time. Training uses exported labels without writing this packet table. |
 | `flows.csv`, `ues.csv`, `services.csv` | Retrospective one-second metrics including the drain. Service rows add time-weighted queue occupancy, utilization, queue delay and active flows. |
 | `flow_totals.csv`, `verified.json` | Observed first-to-last send span and counts, plus reconciled service totals |
 | `analysis/totals.csv` | Packet accounting across runs |
@@ -213,7 +230,7 @@ Each second denotes the half-open interval [s, s + 1). Arrival goodput uses rece
 
 Delay is one-way from app creation to sink receipt. Jitter is mean absolute change between consecutive delays in arrival order per flow, carrying the previous sample across seconds. Legitimate jitter uses only legitimate packets. Aggregation weights individual samples or pairs. Percentiles use nearest rank. Empty cells mean insufficient observations. Queue wait samples become available at dequeue. Utilization integrates actual PPP transmission state, including framing time.
 
-The packet audit reconciles the regenerated inputs, source counts, Phase 1 recorder totals, native sink packets and bytes, queue pushes, pulls, overflows, mean occupancy and link utilization. Preserve all raw files for reanalysis.
+The packet audit reconciles the exported inputs, source counts, Phase 1 recorder totals, native sink packets and bytes, queue pushes, pulls, overflows, mean occupancy and link utilization. Preserve all raw files for reanalysis.
 
 </details>
 

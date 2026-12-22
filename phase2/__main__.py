@@ -6,10 +6,12 @@ import json
 import os
 import platform
 import subprocess
+import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from .export import export_experiment, export_run
 from .workload import PHASE2B_SCENARIOS, SCENARIOS, prepare, split, upload_options, uploads
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +70,7 @@ def simulate(job):
     metadata.write_text(json.dumps(manifest, indent=2) + "\n")
     if result.returncode:
         raise RuntimeError(f"Simulation failed. See {directory}/simulation.log")
+    export_run(directory)
     print("Simulated", directory.name, flush=True)
 
 
@@ -81,11 +84,12 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--scenario", choices=[*PHASE2B_SCENARIOS, "all"], default="mixed")
     parser.add_argument("--pilot", action="store_true", help="seeds 0,1,2 x all scenarios")
-    parser.add_argument("--simulate-only", action="store_true")
+    parser.add_argument("--simulate-only", action="store_true", help="export raw runs without starting analysis")
     parser.add_argument("--analyze", type=Path, help="reprocess an existing experiment directory")
     args = parser.parse_args()
     if args.analyze:
         root = args.analyze.resolve()
+        export_experiment(root)
     else:
         available = PHASE2B_SCENARIOS if args.phase2b else SCENARIOS
         if args.scenario != "all" and args.scenario not in available:
@@ -106,10 +110,18 @@ def main():
         jobs = [(root, seed, scenario, args, source) for seed in seeds for scenario in scenarios]
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             list(pool.map(simulate, jobs))
-        if args.simulate_only:
-            return
-    from .analysis import analyze
-    analyze(root)
+    if args.simulate_only:
+        return
+    code = Path(os.environ.get("IBN_CODE_DIR", ROOT.parent / "5G-enabled-IBN_code")).expanduser().resolve()
+    if not (code / "ibn" / "__main__.py").is_file():
+        message = f"Export ready at {root}. Set IBN_CODE_DIR to the 5G-enabled-IBN_code checkout for analysis."
+        if args.analyze:
+            raise SystemExit(message)
+        print(message)
+        return
+    python = code / ".venv" / "bin" / "python"
+    subprocess.run([python if python.is_file() else sys.executable, "-m", "ibn", root],
+                   cwd=code, check=True)
 
 
 if __name__ == "__main__":
