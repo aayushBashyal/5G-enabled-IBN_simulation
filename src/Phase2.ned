@@ -15,4 +15,7 @@ simple PacketAudit
     parameters:
         @display("i=block/table");
         bool includeTcp = default(false);
+        int controlSeconds = default(0);
+        double commandDelay @unit(s) = default(20ms);
+        double ruleTtl @unit(s) = default(1500ms);
 }

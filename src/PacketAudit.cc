@@ -4,6 +4,8 @@
 #include <unordered_map>
 #include "inet/common/packet/Packet.h"
 
+#include "LiveGate.h"
+
 using namespace omnetpp;
 
 // The application sequence number survives forwarding in the packet name.
@@ -33,7 +35,26 @@ class PacketAudit : public cSimpleModule, public cListener
         enqueued.erase(id);
     }
 
-    void initialize() override {
+    std::unique_ptr<LiveGate> gateControl;
+    cMessage *observe = nullptr, *apply = nullptr, *expire = nullptr;
+
+    ~PacketAudit() override {
+        cancelAndDelete(observe);
+        cancelAndDelete(apply);
+        cancelAndDelete(expire);
+    }
+    int numInitStages() const override { return inet::NUM_INIT_STAGES; }
+    void initialize(int stage) override {
+        if (stage == inet::INITSTAGE_LAST && par("controlSeconds").intValue() > 0) {
+            gateControl.reset(new LiveGate());
+            gateControl->start(getParentModule()->getSubmodule("router"));
+            observe = new cMessage("observe");
+            apply = new cMessage("apply");
+            expire = new cMessage("expire");
+            for (auto msg : {observe, apply, expire}) msg->setSchedulingPriority(-100);
+            scheduleAt(1, observe);
+        }
+        if (stage != 0) return;
         auto network = getParentModule();
         sent = registerSignal("packetSent");
         received = registerSignal("packetReceived");
@@ -62,6 +83,21 @@ class PacketAudit : public cSimpleModule, public cListener
         }
     }
 
+    void handleMessage(cMessage *msg) override {
+        if (msg == observe) {
+            if (gateControl->observe()) {
+                scheduleAt(simTime() + par("commandDelay"), apply);
+                if (simTime() + 1 < par("controlSeconds").intValue())
+                    scheduleAt(simTime() + 1, observe);
+            }
+        }
+        else if (msg == apply) {
+            gateControl->install();
+            rescheduleAt(simTime() + par("ruleTtl"), expire);
+        }
+        else gateControl->expire();
+    }
+
     void receiveSignal(cComponent *source, simsignal_t, intval_t value, cObject *) override {
         auto iface = check_and_cast<cModule *>(source)->getParentModule();
         links << iface->getIndex() - 1 << ',' << simTime().inUnit(SIMTIME_NS) << ',' << value << '\n';
@@ -70,6 +106,9 @@ class PacketAudit : public cSimpleModule, public cListener
     void receiveSignal(cComponent *source, simsignal_t signal, cObject *value, cObject *) override {
         auto packet = check_and_cast<inet::Packet *>(value);
         auto now = simTime().inUnit(SIMTIME_NS);
+        if (gateControl && signal != sent && signal != received &&
+                check_and_cast<cModule *>(source)->getParentModule()->getIndex() == 1)
+            gateControl->queueEvent(now, signal == pushed ? 1 : -1, signal == dropped);
         int port, seq;
         if (std::sscanf(packet->getName(), "flow%d-%d", &port, &seq) != 2) {
             if (tcp.is_open() && signal != sent && signal != received &&
@@ -96,6 +135,7 @@ class PacketAudit : public cSimpleModule, public cListener
     }
 
     void finish() override {
+        if (gateControl) gateControl->finish();
         links.close();
         if (tcp.is_open()) {
             for (const auto& entry : enqueued)
