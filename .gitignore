@@ -9,3 +9,7 @@
 *.elog
 *.core
 __pycache__/
+
+/review
+# Local research handoff
+/PROJECT_CONTEXT.txt

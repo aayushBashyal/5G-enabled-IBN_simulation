@@ -7,7 +7,11 @@ image=5g-enabled-ibn-simulation:local
 usage() {
     cat <<'EOF'
 Usage:
-  ./simulate build
+  ./simulate build [Phase2]
+  ./simulate phase2 [--scenario normal|busy|attack|mixed|all] [--seed N]
+                    [--seconds N] [--pilot] [--jobs N] [--help]
+  ./simulate phase2b [--scenario normal|busy|flash|control|attack|mixed|all]
+                     [--seed N] [--seconds N] [--pilot] [--jobs N]
   ./simulate cli|gui [Normal|DDoSAttack] [--limit TIME] [--telemetry]
   ./simulate cli|gui Phase1 [--limit TIME] [--seed N] [--interval TIME]
                            [--profile evaluation|training|debug]
@@ -21,7 +25,19 @@ EOF
 mode=${1:---help}
 case "$mode" in
     help|-h|--help) usage; exit 0 ;;
+    phase2|phase2b)
+        shift
+        cd "$repo_dir"
+        if [[ $mode == phase2b ]]; then
+            exec python3 -m phase2 --phase2b "$@"
+        fi
+        exec python3 -m phase2 "$@"
+        ;;
     build)
+        if [[ ${2:-} == Phase2 ]]; then
+            image=5g-enabled-ibn-simulation:phase2
+            shift
+        fi
         if (( $# != 1 )); then usage >&2; exit 2; fi
         exec docker build --tag "$image" "$repo_dir"
         ;;

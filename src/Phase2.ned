@@ -1,0 +1,18 @@
+package rl_5g_attackmitigation;
+
+import inet.applications.udpapp.UdpBasicApp;
+
+simple TraceUdpApp extends UdpBasicApp
+{
+    parameters:
+        @class(TraceUdpApp);
+        bool useReports = default(false);
+        double rttBudget @unit(s) = default(80ms);
+}
+
+simple PacketAudit
+{
+    parameters:
+        @display("i=block/table");
+        bool includeTcp = default(false);
+}

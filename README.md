@@ -1,48 +1,66 @@
-# 5G-enabled IBN simulation
+# Attack mitigation using RL in 5G-enabled IBN
 
-Run a two-cell 5G network with 50 UEs in OMNeT++ and Simu5G. The `Phase1` scenario checks connectivity and measures delivery to two services. The original single-cell baselines are `Normal` (five UEs) and `DDoSAttack` (five UEs plus three simulated attackers).
+Can a controller reduce overload while protecting legitimate users, including busy users and devices sending a mix of genuine and harmful traffic?
 
-## Run on a new computer
+**Start with [Phase 2 explained in English and Roman Nepali](phase2/README.md).** [Phase 2B](phase2/README.md#phase-2b) adds TCP uploads and a feedback experiment that compares a genuine crowd with distributed overload. Both pilots measure service before mitigation. Reinforcement learning (RL) and intent-based networking (IBN) control are planned for later experiments.
 
-These steps are for Linux x86-64. The Docker build downloads and compiles OMNeT++ 6.3.0, INET 4.5.4, and Simu5G 1.4.5 inside the image. The first build needs Internet access and takes several minutes. You can reuse the image for later runs.
+| Goal | Where to start |
+|---|---|
+| Run a short mixed workload | [Quick start](#quick-start) |
+| Compare TCP uploads and UDP application behaviour | [Phase 2B](phase2/README.md#phase-2b) |
+| Understand the results and reviewer concerns | [Phase 2 guide](phase2/README.md) |
+| Check the original two-cell network | [Phase 1](#phase-1) |
+| Run the older single-cell examples | [Legacy scenarios](#legacy-scenarios) |
 
-1. Install [Docker Engine for your Linux distribution](https://docs.docker.com/engine/install/) and check that it works with `docker run --rm hello-world`. If Docker reports a permission error, follow its [Linux post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/).
-2. Copy the project folder to the new computer, or clone it if you have a Git remote. You can skip the generated `results/` directory when transferring the folder.
-3. Open a terminal in the project folder. Build the image and run a five-second check of the `Normal` scenario:
+## Quick start
+
+Use Linux x86-64 with Git, Python 3.10+ and [Docker Engine](https://docs.docker.com/engine/install/). Run commands from the repository root. The first build needs internet access. Rebuild after changing simulator sources or configuration.
+
+```bash
+./simulate build Phase2
+./simulate phase2 --seed 7 --seconds 16
+```
+
+Look for `Verified analysis` in the terminal. Open the printed directory and read `totals.csv` for packet counts and `7-mixed/services.csv` for one-second measurements. Each invocation creates a new experiment under `results/`.
+
+For the full comparison, run the 12 development simulations. This takes longer and uses several GB. Reduce `--jobs` to run fewer simulations concurrently.
+
+```bash
+./simulate phase2 --pilot --jobs 4
+```
+
+Read `analysis/paired.csv` for each seed, `summary.csv` for averages and `leakage.csv` for shortcut checks. [How to interpret the pilot](phase2/README.md#pilot-results)
+
+## Phase 2B · TCP files and matched UDP traffic
+
+Use the same `./simulate build Phase2` image. Run a quick flash crowd or the complete 18-run pilot (3 seeds × 6 conditions, 150 seconds plus drain).
+
+```bash
+./simulate phase2b --scenario flash --seed 7 --seconds 15
+./simulate phase2b --pilot --jobs 4
+```
+
+Start with `analysis/applications.csv`. The pilot also checks whether the genuine feedback-off control and the overload run have identical observable behaviour in `controls.csv`. See [how to read the results](phase2/README.md#phase-2b).
+
+## Phase 1
+
+The connectivity checkpoint is commit `0b55edd` on branch `phase1`. Phase 1 uses ordinary UDP traffic. Build its image separately.
 
 ```bash
 ./simulate build
-./simulate cli Normal --limit 5s
+./simulate cli Phase1 --limit 5s --seed 0
 ```
 
-Each launch creates a new directory under `results/` for OMNeT++ scalar and vector outputs. To run the full DDoS scenario in the terminal, use `./simulate cli DDoSAttack`. The configured run lasts 1,500 simulated seconds, and the traffic apps stop at 295 simulated seconds.
-
-### Watch the simulation in Qtenv
-
-Open a terminal in a local X11 or XWayland desktop session with `xauth` installed. On Ubuntu, install it with `sudo apt install xauth`.
-
-```bash
-./simulate gui DDoSAttack
-```
-
-In Qtenv, use **F4** to step through one event, **F5** to run with animation, and **F8** to pause. Use `./simulate gui Normal` to watch the regular traffic scenario. The Python collector is only needed when you want to export training data.
-
-## Phase 1 · 50 UE connectivity
-
-Run `./simulate build` after changing the simulation sources or INI settings. For a quick check, run the first command below. Use the second to explore the same network in Qtenv.
-
-```bash
-./simulate cli Phase1 --limit 5s
-./simulate gui Phase1
-```
-
-The default run lasts 300 simulated seconds. Each gNB serves 25 UEs. Even UE indices attach to gNB 0 and odd indices to gNB 1. Every UE sends ordinary UDP traffic to **both** services on port 5000. All 50 devices use the same UE type. Attack schedules, device roles and mitigation belong to later experiments.
+Expect 2,060 target and 270 background arrivals. Each of the 50 devices sends traffic to both services.
 
 ```text
 25 UEs ~~ gnb[0] ─┐                    ┌─ ppp[1] → target
                   ├─ UPF → router ─────┤
 25 UEs ~~ gnb[1] ─┘                    └─ ppp[2] → background
 ```
+
+<details>
+<summary>Phase 1 recording profiles, GUI and measurement definitions</summary>
 
 In Qtenv, open `router → ppp[1] → queue` for the target queue, then inspect `target → app[0]` and `background → app[0]` for received packets. Radio links are wireless. Use a short debug run for packet inspection.
 
@@ -71,6 +89,66 @@ The default interval is 1 s. Samples are timestamped at the end of each window, 
 
 UEs start at seeded positions around grid points. Set `*.walkSpeed` above zero (e.g. `1mps`) for circular movement with a 12 m radius and fixed serving cells. The [network](simulations/networks/Phase1Network.ned) defines the layout. Repeat with the same source revision, profile, seed (default 0), interval and limit to reproduce the run.
 
+</details>
+
+
+<details>
+<summary>Reproduce the three 300-second connectivity runs</summary>
+
+### Phase 1 reference results
+
+Rebuild after switching revisions. To reproduce the 300-second evaluation runs, use the default one-second windows.
+
+```bash
+./simulate build
+for seed in 0 1 2; do
+  ./simulate cli Phase1 --profile evaluation --seed "$seed"
+done
+```
+
+| Seed | UDP packets sent | Target received | Background received | Target offered Mbps | Background offered Mbps |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 151,119 | 135,752 | 15,004 | 2.1788 | 0.2002 |
+| 1 | 151,545 | 136,214 | 15,154 | 2.1822 | 0.2017 |
+| 2 | 151,553 | 136,231 | 14,740 | 2.1901 | 0.1972 |
+
+These values come from saved Phase 1 scalar files. Sent counts combine both services. For each service, sum the source applications' `packetSent:sum(packetBytes)`, multiply by eight and divide by 300,000,000 to get offered payload Mbps. All 100 flows delivered packets in each run. Recorder totals matched the combined sink counts, and both server-facing router queues recorded zero overflow. These checks establish connectivity under this load. They leave end-to-end loss and mitigation effectiveness open.
+
+For a quick cross-check, the five-second seed 0 runs recorded 2,060 target and 270 background arrivals in each of the three profiles.
+
+</details>
+
+## Legacy scenarios
+
+`Normal` has five users. `DDoSAttack` adds three simulated attackers. Both use a single cell and the default image from `./simulate build`.
+
+```bash
+./simulate cli Normal --limit 5s
+./simulate cli DDoSAttack --limit 5s
+```
+
+The full DDoS scenario lasts 1,500 simulated seconds and traffic stops at 295 seconds.
+
+
+<details>
+<summary>Watch in Qtenv</summary>
+
+### Watch the simulation in Qtenv
+
+Open a terminal in a local X11 or XWayland desktop session with `xauth` installed. On Ubuntu, install it with `sudo apt install xauth`.
+
+```bash
+./simulate gui DDoSAttack
+```
+
+In Qtenv, use **F4** to step through one event, **F5** to run with animation, and **F8** to pause. Use `./simulate gui Normal` to watch the regular traffic scenario. The optional Python collector is specific to the two single-cell baselines.
+
+</details>
+
+
+<details>
+<summary>Optional legacy Python collector</summary>
+
 ## Baselines · collect data with the existing Python project
 
 The simulator sends one JSON summary per node per telemetry tick. The effective interval is **one simulated second**, as set in the [NED network](simulations/networks/AttackNetwork.ned). It sends the fields `node`, `time`, `pkt_rate`, `pkt_delta`, `pkt_size`, and `is_attacker`, then sends `SIM_END` on normal finish.
@@ -92,6 +170,12 @@ From this repository, start the run in another terminal:
 
 The new CSV uses the existing collector's schema. Keep it separate from the old dataset until you verify the row counts and traffic timeline. The existing trainer splits by simulation time at 900 and 1,200 seconds. Its validation and test ranges are mostly idle for the current traffic schedule, so revise the split before using the new CSV for training.
 
+</details>
+
+
+<details>
+<summary>Pinned dependencies and simulator configuration</summary>
+
 ## Reproduce the configuration
 
 | Component | Pinned source |
@@ -101,3 +185,5 @@ The new CSV uses the existing collector's schema. Keep it separate from the old 
 | Simu5G | [1.4.5](https://github.com/Unipisa/Simu5G/tree/894b6978cba3c9a4fae28e2b0ee01282a2e469d1) |
 
 [omnetpp.ini](simulations/omnetpp.ini) selects the network and sets the traffic, mobility, and seed. The launcher uses run 0. The [NED files](simulations/networks) define the nodes and links. [SocketStreamer](src/SocketStreamer.cc) implements the original telemetry wire format. The simulator sources and experiment settings match the working 6.3.0 setup.
+
+</details>
