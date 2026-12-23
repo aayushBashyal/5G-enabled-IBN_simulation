@@ -1,4 +1,5 @@
 #include <fstream>
+#include <memory>
 #include "inet/applications/udpapp/UdpBasicApp.h"
 #include "inet/applications/base/ApplicationPacket_m.h"
 #include "inet/common/TimeTag_m.h"
@@ -12,6 +13,22 @@ class TraceUdpApp : public inet::UdpBasicApp
 {
     std::ifstream trace;
     std::ofstream feedback, skipped;
+    std::unique_ptr<inet::UdpSocket> alternate;
+    int tracePort = -1, alternatePort = -1;
+    bool useAlternate = false;
+
+    void initialize(int stage) override {
+        UdpBasicApp::initialize(stage);
+        if (stage == inet::INITSTAGE_LOCAL) {
+            tracePort = localPort;
+            alternatePort = par("alternatePort");
+            if (alternatePort > 0) {
+                localPort = par("wirePort");
+                if (localPort < 12000 || alternatePort < 12000 || localPort == alternatePort)
+                    throw cRuntimeError("Invalid Phase 3B UDP port pair");
+            }
+        }
+    }
     long candidate = -1;
     int nextBytes = 0;
     bool reports = false, discardable = false;
@@ -52,18 +69,23 @@ class TraceUdpApp : public inet::UdpBasicApp
 
     void processSend() override {
         if (!trace.is_open()) {
-            trace.open("results/input/" + std::to_string(localPort) + ".txt");
+            if (alternatePort > 0) {
+                alternate.reset(new inet::UdpSocket());
+                alternate->setOutputGate(gate("socketOut"));
+                alternate->bind(alternatePort);
+            }
+            trace.open("results/input/" + std::to_string(tracePort) + ".txt");
             if (!trace)
                 throw cRuntimeError("Missing Phase 2 input for port %d", localPort);
             reports = par("useReports");
             if (reports) {
-                feedback.open("results/reports-" + std::to_string(localPort) + ".csv");
+                feedback.open("results/reports-" + std::to_string(tracePort) + ".csv");
                 feedback << "received_ns,rtt_ns,percent\n";
-                skipped.open("results/skipped-" + std::to_string(localPort) + ".txt");
+                skipped.open("results/skipped-" + std::to_string(tracePort) + ".txt");
             }
         }
         else if (admit()) {
-            auto name = "flow" + std::to_string(localPort) + "-" + std::to_string(numSent);
+            auto name = "flow" + std::to_string(tracePort) + "-" + std::to_string(numSent);
             auto packet = new inet::Packet(name.c_str());
             auto payload = inet::makeShared<inet::ApplicationPacket>();
             payload->setChunkLength(inet::B(nextBytes));
@@ -72,7 +94,7 @@ class TraceUdpApp : public inet::UdpBasicApp
             packet->insertAtBack(payload);
             static const auto sent = registerSignal("packetSent");
             emit(sent, packet);
-            socket.sendTo(packet, destAddresses.at(0), destPort);
+            (useAlternate ? *alternate : socket).sendTo(packet, destAddresses.at(0), destPort);
         }
         else
             skipped << candidate << '\n';
@@ -81,7 +103,8 @@ class TraceUdpApp : public inet::UdpBasicApp
         if (trace.eof())
             return;
         int64_t nanos;
-        if (!(trace >> nanos >> nextBytes) || nextBytes <= 0 || (reports && !(trace >> discardable)))
+        if (!(trace >> nanos >> nextBytes) || nextBytes <= 0 || (reports && !(trace >> discardable)) ||
+                (alternate && !(trace >> useAlternate)))
             throw cRuntimeError("Invalid Phase 2 trace for port %d", localPort);
         SimTime next(nanos, SIMTIME_NS);
         ++candidate;

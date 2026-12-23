@@ -7,7 +7,9 @@ image=5g-enabled-ibn-simulation:local
 usage() {
     cat <<'EOF'
 Usage:
-  ./simulate build [Phase2|Phase3]
+  ./simulate build [Phase2|Phase3|Phase3B]
+  ./simulate phase3b [--pilot] [--jobs N] [--seed N] [--seconds N] [--scenario mixed|attack|control|busy|flash|normal]
+  ./simulate phase3b --resume DIR | --analyze DIR
   ./simulate phase3 [--seed N] [--seconds N] [--scenario mixed|all|...]
                     [--policies pass adaptive static fair] [--pilot] [--jobs N]
   ./simulate phase3 --resume PILOT_DIR [--jobs N]
@@ -29,10 +31,10 @@ EOF
 mode=${1:---help}
 case "$mode" in
     help|-h|--help) usage; exit 0 ;;
-    phase3)
+    phase3|phase3b)
         shift
         cd "$repo_dir"
-        exec python3 -m phase3 "$@"
+        exec python3 -m "$mode" "$@"
         ;;
     phase2|phase2b)
         shift
@@ -43,7 +45,7 @@ case "$mode" in
         exec python3 -m phase2 "$@"
         ;;
     build)
-        if [[ ${2:-} == Phase2 || ${2:-} == Phase3 ]]; then
+        if [[ ${2:-} == Phase2 || ${2:-} == Phase3 || ${2:-} == Phase3B ]]; then
             image=5g-enabled-ibn-simulation:${2,,}
             shift
         fi

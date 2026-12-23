@@ -130,7 +130,7 @@ def upload_options(files):
     return options
 
 
-def prepare(directory: Path, seed, seconds, scenario, phase2b=False):
+def prepare(directory: Path, seed, seconds, scenario, phase2b=False, socket_selector=None):
     events = schedule(seed, seconds, scenario)
     (directory / "traffic_schedule.json").write_text(json.dumps(events, indent=2) + "\n")
     inputs = directory / "input"
@@ -143,6 +143,8 @@ def prepare(directory: Path, seed, seconds, scenario, phase2b=False):
                 flag = ""
                 if phase2b and port % 2 == 0:
                     flag = " 1" if role == "busy" and scenario != "control" else " 0"
+                    if socket_selector is not None:
+                        flag += f" {int(socket_selector(role))}"
                 trace.write(f"{t} {size}{flag}\n")
                 counts[role] += 1
                 digests[role].update(f"{port} {t} {size}\n".encode())

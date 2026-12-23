@@ -22,7 +22,7 @@ def export_run(directory):
     files = uploads(meta["seed"], seconds) if meta["config"].startswith("Phase2B") else []
     if files != meta.get("uploads", []):
         raise ValueError(f"TCP plan mismatch in {directory}")
-    contract = dict(schema_version=1, manifest_sha256=hashlib.sha256(manifest).hexdigest(),
+    contract = dict(schema_version=2 if "layout" in meta else 1, manifest_sha256=hashlib.sha256(manifest).hexdigest(),
                     schedule_sha256=hashlib.sha256(raw).hexdigest())
     path = directory / "exchange.json"
     if path.exists():

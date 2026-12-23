@@ -75,6 +75,11 @@ class FlowRecorder : public cSimpleModule, public cListener
                 int port = app->par("localPort").intValue();
                 if (!byPort.emplace(port, flows.size()).second)
                     throw cRuntimeError("Duplicate UDP source port %d", port);
+                if (app->hasPar("alternatePort") && app->par("alternatePort").intValue() > 0) {
+                    for (auto field : {"wirePort", "alternatePort"})
+                        if (!byPort.emplace(app->par(field).intValue(), flows.size()).second)
+                            throw cRuntimeError("Duplicate Phase 3B wire port");
+                }
                 flows.emplace_back();
                 flows.back().sink = sink;
                 flows.back().configure(std::string(ue->getFullName()) + "." + name);

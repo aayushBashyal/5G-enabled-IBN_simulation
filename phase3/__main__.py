@@ -25,7 +25,7 @@ def invoke(module, *args):
     return [PYTHON if PYTHON.is_file() else sys.executable, "-B", "-m", "ibn." + module, *args]
 
 
-def run_simulator(folder, policy, image_id, options):
+def run_simulator(folder, policy, image_id, options, controller="live"):
     ipc = folder.parent / ('.ipc-' + folder.name)
     ipc.mkdir(mode=0o700)
     command = ["docker", "run", "--rm", "--init", "--network", "none",
@@ -33,7 +33,7 @@ def run_simulator(folder, policy, image_id, options):
                "--mount", f"type=bind,src={folder},dst={WORK}/results",
                "--mount", f"type=bind,src={ipc},dst=/tmp/ibn", image_id, *options]
     with (folder / "simulation.log").open("w") as sim, (folder / "controller.log").open("w") as live:
-        process = subprocess.Popen(invoke("live", folder, policy, ipc), cwd=CODE,
+        process = subprocess.Popen(invoke(controller, folder, policy, ipc), cwd=CODE,
                                    stdout=live, stderr=subprocess.STDOUT)
         try:
             deadline = time.monotonic() + 20
@@ -53,12 +53,18 @@ def run_simulator(folder, policy, image_id, options):
             ipc.rmdir()
 
 
-def run(job):
+def run(job, layout=None):
     root, policy, seed, scenario, seconds, source = job
     folder = root / policy / f"{seed}-{scenario}"
     folder.mkdir(parents=True)
     print("Starting", folder, flush=True)
-    workload = prepare(folder, seed, seconds, scenario, True)
+    selector = None
+    if layout:
+        from phase3b.layout import alternate, bindings, sockets
+        pairs = sockets(seed)
+        def selector(role):
+            return alternate(layout, scenario, role)
+    workload = prepare(folder, seed, seconds, scenario, True, selector)
     files = uploads(seed, seconds)
     options = ["-u", "Cmdenv", "-c", "Phase2B", "-r", "0", "-f", "phase2b.ini",
                f"--seed-set={seed}", f"--sim-time-limit={seconds + 2}s",
@@ -70,11 +76,15 @@ def run(job):
                 streams="phase2.workload.stream v1", status="running", policy=policy,
                 control=dict(version=1, delay_ns=20_000_000, ttl_ns=1_500_000_000,
                              burst_bytes=3200, budget_bps=8_000_000, min_cap_bps=128_000))
+    if layout:
+        options.extend(bindings(pairs))
+        meta.update(layout=layout, wire_ports=pairs, run_id=str(folder.relative_to(root.parent.parent)))
+        meta["control"]["version"] = 2
     manifest = folder / "manifest.json"
     manifest.write_text(json.dumps(meta, indent=2) + "\n")
     start = time.monotonic()
     try:
-        run_simulator(folder, policy, source["image_id"], options)
+        run_simulator(folder, policy, source["image_id"], options, "live3b" if layout else "live")
         meta["status"] = "simulated"
     except BaseException:
         meta["status"] = "failed"

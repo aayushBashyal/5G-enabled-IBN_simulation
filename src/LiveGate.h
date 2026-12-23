@@ -1,6 +1,8 @@
 #pragma once
 
-#include <array>
+#include <vector>
+#include <map>
+#include <algorithm>
 #include <sstream>
 #include <sys/socket.h>
 #include <sys/un.h>
@@ -25,8 +27,12 @@ class LiveGate : public inet::NetfilterBase::HookBase
             last = now;
         }
     };
-    std::array<Bucket, N> rules;
-    std::array<int, N> offered{}, pending{};
+    // The first N buckets meter aggregate UE demand. In Phase 3B the next
+    // 2*N meter real target sockets, ordered by numeric port within each UE.
+    std::vector<Bucket> rules;
+    std::vector<int> offered, pending, keys;
+    std::map<int, int> child;
+    bool paired = false;
     int channel = -1, tick = 0, depth = 0, drops = 0;
     int64_t area = 0, changed = 0;
     inet::Ipv4Address target;
@@ -48,12 +54,32 @@ class LiveGate : public inet::NetfilterBase::HookBase
   public:
     ~LiveGate() override { if (channel >= 0) ::close(channel); }
     void start(omnetpp::cModule *router) {
+        auto network = router->getParentModule();
+        for (int ue = 0; ue < N; ++ue) keys.push_back(10000 + 2 * ue);
+        for (int ue = 0; ue < N; ++ue) {
+            auto app = network->getSubmodule("ue", ue)->getSubmodule("app", 0);
+            int first = app->par("wirePort"), second = app->par("alternatePort");
+            if (ue == 0) paired = second > 0;
+            if (paired != (second > 0)) throw omnetpp::cRuntimeError("Partial dual-socket setup");
+            if (paired) {
+                for (int port : {std::min(first, second), std::max(first, second)}) {
+                    if (port < 12000 || port > 65535 || !child.emplace(port, keys.size()).second)
+                        throw omnetpp::cRuntimeError("Invalid dual-socket binding");
+                    keys.push_back(port);
+                }
+            }
+        }
+        rules.resize(keys.size());
+        offered.resize(keys.size());
+        pending.resize(keys.size());
         target = inet::L3AddressResolver().resolve("target").toIpv4();
         auto ip = router->getSubmodule("ipv4")->getSubmodule("ip");
         omnetpp::check_and_cast<inet::INetfilter *>(ip)->registerHook(0, this);
         ingress.open("results/ingress.csv");
         events.open("results/rules.csv");
-        ingress << "time_ns,port,seq,bytes,rule_id,denied\n";
+        ingress << "time_ns,port,seq,bytes,rule_id,denied";
+        if (paired) ingress << ",child_id,cause";
+        ingress << '\n';
         events << "command,port,event,time_ns,cap_bps\n";
         sockaddr_un addr{};
         addr.sun_family = AF_UNIX;
@@ -82,7 +108,7 @@ class LiveGate : public inet::NetfilterBase::HookBase
         for (int value : offered) msg << ' ' << value;
         for (const auto& rule : rules) msg << ' ' << rule.cap;
         area = drops = 0;
-        offered.fill(0);
+        std::fill(offered.begin(), offered.end(), 0);
         char buffer[4096];
         auto n = transmit(msg.str()) ? ::recv(channel, buffer, sizeof(buffer), 0) : -1;
         if (n <= 0 || n >= (ssize_t)sizeof(buffer)) { failed(); return false; }
@@ -101,9 +127,9 @@ class LiveGate : public inet::NetfilterBase::HookBase
 
     void install() {
         auto now = omnetpp::simTime().inUnit(omnetpp::SIMTIME_NS);
-        for (int i = 0; i < N; ++i) {
+        for (size_t i = 0; i < rules.size(); ++i) {
             auto& r = rules[i];
-            int port = 10000 + 2 * i;
+            int port = keys[i];
             if (r.cap) {
                 log(r.id, port, pending[i] ? "superseded" : "released", r.cap);
                 r.refill(now); // A renewal never grants another free burst.
@@ -122,9 +148,9 @@ class LiveGate : public inet::NetfilterBase::HookBase
     }
 
     void expire() {
-        for (int i = 0; i < N; ++i) {
+        for (size_t i = 0; i < rules.size(); ++i) {
             auto& r = rules[i];
-            if (r.cap) log(r.id, 10000 + 2*i, "expired", r.cap);
+            if (r.cap) log(r.id, keys[i], "expired", r.cap);
             r = Bucket{};
         }
     }
@@ -136,24 +162,35 @@ class LiveGate : public inet::NetfilterBase::HookBase
         if (ip->isFragment()) throw omnetpp::cRuntimeError("Unexpected target UDP fragment");
         auto udp = packet->peekDataAt<inet::UdpHeader>(ip->getChunkLength());
         int port = udp->getSrcPort();
-        if (udp->getDestPort() != 5000 || port < 10000 || port >= 10100 || port % 2)
-            return ACCEPT;
-        int i = (port - 10000) / 2;
+        if (udp->getDestPort() != 5000) return ACCEPT;
+        if (!paired && (port < 10000 || port >= 10100 || port % 2)) return ACCEPT;
+        const int slot = paired ? child.at(port) : -1;
+        const int i = paired ? (slot - N) / 2 : (port - 10000) / 2;
         int bytes = inet::B(udp->getTotalLengthField() - udp->getChunkLength()).get();
         auto now = omnetpp::simTime().inUnit(omnetpp::SIMTIME_NS);
         offered[i] += 8 * bytes;
+        if (paired) offered[slot] += 8 * bytes;
         auto& r = rules[i];
-        bool denied = false;
-        if (r.cap) {
-            r.refill(now);
-            denied = r.credit < bytes * 8 * NS;
-            if (!denied) r.credit -= bytes * 8 * NS;
+        Bucket *flow = paired ? &rules[slot] : nullptr;
+        const auto cost = bytes * 8 * NS;
+        if (r.cap) r.refill(now);
+        if (flow && flow->cap) flow->refill(now);
+        // Never debit a rejected packet. Only the shared bucket can grant
+        // aggregate credit, even when two child buckets are both full.
+        const int cause = flow && flow->cap && flow->credit < cost ? 2 :
+                          r.cap && r.credit < cost ? 1 : 0;
+        const bool denied = cause != 0;
+        if (!denied) {
+            if (r.cap) r.credit -= cost;
+            if (flow && flow->cap) flow->credit -= cost;
         }
         // Read the audit key only after making the forwarding decision.
         int auditPort, seq;
-        if (std::sscanf(packet->getName(), "flow%d-%d", &auditPort, &seq) != 2 || port != auditPort)
+        if (std::sscanf(packet->getName(), "flow%d-%d", &auditPort, &seq) != 2 || keys[i] != auditPort)
             throw omnetpp::cRuntimeError("Audit port does not match UDP header");
-        ingress << now << ',' << port << ',' << seq << ',' << bytes << ',' << r.id << ',' << denied << '\n';
+        ingress << now << ',' << port << ',' << seq << ',' << bytes << ',' << r.id << ',' << denied;
+        if (paired) ingress << ',' << flow->id << ',' << cause;
+        ingress << '\n';
         return denied ? DROP : ACCEPT;
     }
     Result datagramPreRoutingHook(inet::Packet *) override { return ACCEPT; }
