@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 502" width="1100" height="502" role="img" aria-labelledby="title desc">
+<title id="title">Overload probability with an active session cap</title>
+<desc id="desc">Predicted versus observed overload across both layouts. Hollow dots mark bins of fewer than 30 UE-seconds. Many frozen scores near 55% correspond to less than 1% observed overload.</desc>
+<rect width="1100" height="502" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#172f44">
+<text x="32" y="35" font-size="23" font-weight="bold">How well do forecasts match overload under a limit?</text>
+<text x="32" y="60" font-size="15">Flow policy · active parent cap · both layouts and all three scenarios · next second</text>
+<text transform="translate(26 258) rotate(-90)" text-anchor="middle" font-size="15">Observed overload (%)</text>
+<g transform="translate(85 123)" text-anchor="middle">
+<text x="130" y="-21" fill="#ad4828" font-size="17" font-weight="bold">Frozen PASS model</text>
+<path d="M0.0 0v260 M0 260.0h260" stroke="#d2dee4" fill="none"/>
+<text x="0.0" y="281" font-size="13">0</text>
+<text x="-12" y="265.0" text-anchor="end" font-size="13">0</text>
+<path d="M65.0 0v260 M0 195.0h260" stroke="#d2dee4" fill="none"/>
+<text x="65.0" y="281" font-size="13">25</text>
+<text x="-12" y="200.0" text-anchor="end" font-size="13">25</text>
+<path d="M130.0 0v260 M0 130.0h260" stroke="#d2dee4" fill="none"/>
+<text x="130.0" y="281" font-size="13">50</text>
+<text x="-12" y="135.0" text-anchor="end" font-size="13">50</text>
+<path d="M195.0 0v260 M0 65.0h260" stroke="#d2dee4" fill="none"/>
+<text x="195.0" y="281" font-size="13">75</text>
+<text x="-12" y="70.0" text-anchor="end" font-size="13">75</text>
+<path d="M260.0 0v260 M0 0.0h260" stroke="#d2dee4" fill="none"/>
+<text x="260.0" y="281" font-size="13">100</text>
+<text x="-12" y="5.0" text-anchor="end" font-size="13">100</text>
+<path d="M0 260L260 0" stroke="#6b7984" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="9.022" cy="260.000" r="7.032" stroke="#ad4828" stroke-width="2" fill="#ad4828"><title>3.47% forecast, 0.00% observed, n=331</title></circle>
+<circle cx="34.757" cy="255.094" r="5.716" stroke="#ad4828" stroke-width="2" fill="#ad4828"><title>13.37% forecast, 1.89% observed, n=106</title></circle>
+<circle cx="66.265" cy="242.667" r="5.118" stroke="#ad4828" stroke-width="2" fill="#ad4828"><title>25.49% forecast, 6.67% observed, n=45</title></circle>
+<circle cx="93.755" cy="256.232" r="5.958" stroke="#ad4828" stroke-width="2" fill="#ad4828"><title>36.06% forecast, 1.45% observed, n=138</title></circle>
+<circle cx="120.778" cy="258.337" r="7.609" stroke="#ad4828" stroke-width="2" fill="#ad4828"><title>46.45% forecast, 0.64% observed, n=469</title></circle>
+<circle cx="142.358" cy="257.784" r="10.254" stroke="#ad4828" stroke-width="2" fill="#ad4828"><title>54.75% forecast, 0.85% observed, n=1408</title></circle>
+<circle cx="165.072" cy="260.000" r="6.198" stroke="#ad4828" stroke-width="2" fill="#ad4828"><title>63.49% forecast, 0.00% observed, n=174</title></circle>
+<circle cx="189.930" cy="173.333" r="4.645" stroke="#ad4828" stroke-width="2" fill="white"><title>73.05% forecast, 33.33% observed, n=15</title></circle>
+<circle cx="221.680" cy="144.444" r="4.500" stroke="#ad4828" stroke-width="2" fill="white"><title>85.26% forecast, 44.44% observed, n=9</title></circle>
+<circle cx="240.164" cy="130.000" r="4.333" stroke="#ad4828" stroke-width="2" fill="white"><title>92.37% forecast, 50.00% observed, n=4</title></circle>
+</g>
+<g transform="translate(425 123)" text-anchor="middle">
+<text x="130" y="-21" fill="#166689" font-size="17" font-weight="bold">Refitted history</text>
+<path d="M0.0 0v260 M0 260.0h260" stroke="#d2dee4" fill="none"/>
+<text x="0.0" y="281" font-size="13">0</text>
+<text x="-12" y="265.0" text-anchor="end" font-size="13">0</text>
+<path d="M65.0 0v260 M0 195.0h260" stroke="#d2dee4" fill="none"/>
+<text x="65.0" y="281" font-size="13">25</text>
+<text x="-12" y="200.0" text-anchor="end" font-size="13">25</text>
+<path d="M130.0 0v260 M0 130.0h260" stroke="#d2dee4" fill="none"/>
+<text x="130.0" y="281" font-size="13">50</text>
+<text x="-12" y="135.0" text-anchor="end" font-size="13">50</text>
+<path d="M195.0 0v260 M0 65.0h260" stroke="#d2dee4" fill="none"/>
+<text x="195.0" y="281" font-size="13">75</text>
+<text x="-12" y="70.0" text-anchor="end" font-size="13">75</text>
+<path d="M260.0 0v260 M0 0.0h260" stroke="#d2dee4" fill="none"/>
+<text x="260.0" y="281" font-size="13">100</text>
+<text x="-12" y="5.0" text-anchor="end" font-size="13">100</text>
+<path d="M0 260L260 0" stroke="#6b7984" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="3.181" cy="258.220" r="11.500" stroke="#166689" stroke-width="2" fill="#166689"><title>1.22% forecast, 0.68% observed, n=2629</title></circle>
+<circle cx="33.527" cy="260.000" r="5.027" stroke="#166689" stroke-width="2" fill="#166689"><title>12.89% forecast, 0.00% observed, n=38</title></circle>
+<circle cx="64.270" cy="260.000" r="4.408" stroke="#166689" stroke-width="2" fill="white"><title>24.72% forecast, 0.00% observed, n=6</title></circle>
+<circle cx="92.053" cy="130.000" r="4.333" stroke="#166689" stroke-width="2" fill="white"><title>35.41% forecast, 50.00% observed, n=4</title></circle>
+<circle cx="116.441" cy="74.286" r="4.441" stroke="#166689" stroke-width="2" fill="white"><title>44.78% forecast, 71.43% observed, n=7</title></circle>
+<circle cx="141.421" cy="0.000" r="4.236" stroke="#166689" stroke-width="2" fill="white"><title>54.39% forecast, 100.00% observed, n=2</title></circle>
+<circle cx="170.647" cy="118.182" r="4.553" stroke="#166689" stroke-width="2" fill="white"><title>65.63% forecast, 54.55% observed, n=11</title></circle>
+<circle cx="197.866" cy="260.000" r="4.236" stroke="#166689" stroke-width="2" fill="white"><title>76.10% forecast, 0.00% observed, n=2</title></circle>
+</g>
+<g transform="translate(765 123)" text-anchor="middle">
+<text x="130" y="-21" fill="#007563" font-size="17" font-weight="bold">History + actions</text>
+<path d="M0.0 0v260 M0 260.0h260" stroke="#d2dee4" fill="none"/>
+<text x="0.0" y="281" font-size="13">0</text>
+<text x="-12" y="265.0" text-anchor="end" font-size="13">0</text>
+<path d="M65.0 0v260 M0 195.0h260" stroke="#d2dee4" fill="none"/>
+<text x="65.0" y="281" font-size="13">25</text>
+<text x="-12" y="200.0" text-anchor="end" font-size="13">25</text>
+<path d="M130.0 0v260 M0 130.0h260" stroke="#d2dee4" fill="none"/>
+<text x="130.0" y="281" font-size="13">50</text>
+<text x="-12" y="135.0" text-anchor="end" font-size="13">50</text>
+<path d="M195.0 0v260 M0 65.0h260" stroke="#d2dee4" fill="none"/>
+<text x="195.0" y="281" font-size="13">75</text>
+<text x="-12" y="70.0" text-anchor="end" font-size="13">75</text>
+<path d="M260.0 0v260 M0 0.0h260" stroke="#d2dee4" fill="none"/>
+<text x="260.0" y="281" font-size="13">100</text>
+<text x="-12" y="5.0" text-anchor="end" font-size="13">100</text>
+<path d="M0 260L260 0" stroke="#6b7984" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="3.088" cy="258.226" r="11.500" stroke="#007563" stroke-width="2" fill="#007563"><title>1.19% forecast, 0.68% observed, n=2638</title></circle>
+<circle cx="39.189" cy="252.353" r="4.972" stroke="#007563" stroke-width="2" fill="#007563"><title>15.07% forecast, 2.94% observed, n=34</title></circle>
+<circle cx="67.317" cy="156.000" r="4.527" stroke="#007563" stroke-width="2" fill="white"><title>25.89% forecast, 40.00% observed, n=10</title></circle>
+<circle cx="96.713" cy="0.000" r="4.471" stroke="#007563" stroke-width="2" fill="white"><title>37.20% forecast, 100.00% observed, n=8</title></circle>
+<circle cx="122.676" cy="185.714" r="4.441" stroke="#007563" stroke-width="2" fill="white"><title>47.18% forecast, 28.57% observed, n=7</title></circle>
+<circle cx="137.224" cy="260.000" r="4.236" stroke="#007563" stroke-width="2" fill="white"><title>52.78% forecast, 0.00% observed, n=2</title></circle>
+</g>
+<text x="555" y="433" text-anchor="middle" font-size="15">Mean predicted probability (%)</text>
+<text x="32" y="463" font-size="14">Each panel uses the same 2,699 UE-seconds with 33 overload events. The diagonal shows perfect agreement.</text>
+<text x="32" y="486" font-size="14">One dot per occupied 10-point bin. Larger dots indicate more samples. Hollow dots have fewer than 30 samples.</text>
+</g></svg>

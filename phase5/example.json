@@ -1,0 +1,42 @@
+[
+  {
+    "allowed": [
+      "release",
+      "hold",
+      "session",
+      "flow"
+    ],
+    "deadline_ms": 200,
+    "minimum_bps": 0,
+    "owner": "lab-operator",
+    "priority": 1,
+    "purpose": "balanced",
+    "rollback": "expire",
+    "scope": "edge/target/udp5000",
+    "start_ns": 0,
+    "target_pct": 95,
+    "until_ns": 20000000000,
+    "version": 1,
+    "window_s": 10
+  },
+  {
+    "allowed": [
+      "release",
+      "hold",
+      "session",
+      "flow"
+    ],
+    "deadline_ms": 200,
+    "minimum_bps": 0,
+    "owner": "lab-operator",
+    "priority": 2,
+    "purpose": "latency",
+    "rollback": "expire",
+    "scope": "edge/target/udp5000",
+    "start_ns": 6000000000,
+    "target_pct": 95,
+    "until_ns": 18000000000,
+    "version": 2,
+    "window_s": 10
+  }
+]

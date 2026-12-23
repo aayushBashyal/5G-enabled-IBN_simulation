@@ -1,0 +1,13 @@
+condition,scope,groups,groups_with_win,comparisons,wins,losses,mean_win_pp
+same10,harmful,5,0,20,0,18,
+same10,genuine_only,1,0,4,0,4,
+same10,no_trigger,2,0,0,0,0,
+split10,harmful,7,1,28,1,25,1.7080403770479813
+split10,genuine_only,0,0,0,0,0,
+split10,no_trigger,1,0,0,0,0,
+crowd10,harmful,0,0,0,0,0,
+crowd10,genuine_only,6,3,24,5,13,1.8979148193298745
+crowd10,no_trigger,2,0,0,0,0,
+split20,harmful,4,0,16,0,14,
+split20,genuine_only,1,0,4,0,3,
+split20,no_trigger,3,0,0,0,0,

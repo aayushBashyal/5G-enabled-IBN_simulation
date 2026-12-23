@@ -1,0 +1,15 @@
+method,scope,groups,seeds,changed,wins_05,wins,wins_2,losses,wins_lower_harm,higher_reward,higher_reward_with_loss
+70,harmful,16,7,16,0,0,0,15,0,6,6
+70,genuine_only,8,6,8,0,0,0,8,,2,2
+75,harmful,16,7,16,1,1,0,12,1,11,9
+75,genuine_only,8,6,8,2,0,0,5,,6,4
+85,harmful,16,7,16,0,0,0,14,0,11,11
+85,genuine_only,8,6,8,3,2,0,5,,3,2
+90,harmful,16,7,16,0,0,0,16,0,8,8
+90,genuine_only,8,6,8,4,3,1,2,,6,2
+phase5,harmful,16,7,0,0,0,0,0,0,0,0
+phase5,genuine_only,8,6,0,0,0,0,0,,0,0
+fixed,harmful,16,7,0,0,0,0,0,0,0,0
+fixed,genuine_only,8,6,0,0,0,0,0,,0,0
+context,harmful,16,7,0,0,0,0,0,0,0,0
+context,genuine_only,8,6,0,0,0,0,0,,0,0

@@ -18,10 +18,10 @@ module Phase1Ue extends NrUe
         int cellIndex = index % parent.numCells;
         int slot = int(index / parent.numCells);
         servingNodeId = 0;
-        nrServingNodeId = cellIndex + 1;
-        mobility.cx = (300 + 540 * cellIndex + 70 * (slot % 5)) * 1m;
-        mobility.cy = (490 + 65 * int(slot / 5)) * 1m;
-        mobility.speed = parent.walkSpeed;
+        nrServingNodeId = default(cellIndex + 1);
+        mobility.cx = default((300 + 540 * cellIndex + 70 * (slot % 5)) * 1m);
+        mobility.cy = default((490 + 65 * int(slot / 5)) * 1m);
+        mobility.speed = default(parent.walkSpeed);
 }
 
 network Phase1Network

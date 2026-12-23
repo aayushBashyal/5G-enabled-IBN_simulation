@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="490" viewBox="0 0 1040 490" role="img" aria-labelledby="title desc">
+<title id="title">Phase 6B training across three initializations</title>
+<desc id="desc">Each dot represents two collected episodes or their subsequent optimization steps. Scores use changing workloads.</desc>
+<rect width="1040" height="490" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#183249">
+<text x="34" y="40" text-anchor="start" font-weight="700" font-size="24">Phase 6B   /   Dueling Double DQN</text>
+<text x="34" y="70" text-anchor="start" font-weight="400" font-size="15">One point per two episodes. Each run uses the same sequence of workloads.</text>
+<path d="M674 35 L697 35" fill="none" stroke="#135FA2" stroke-width="3"/>
+<text x="703" y="40" text-anchor="start" font-weight="400" font-size="14">Fit 11</text>
+<path d="M786 35 L809 35" fill="none" stroke="#D04D12" stroke-width="3"/>
+<text x="815" y="40" text-anchor="start" font-weight="400" font-size="14">Fit 23</text>
+<path d="M898 35 L921 35" fill="none" stroke="#077965" stroke-width="3"/>
+<text x="927" y="40" text-anchor="start" font-weight="400" font-size="14">Fit 37</text>
+<text x="82" y="115" text-anchor="start" font-weight="700" font-size="18">Mean observed reward</text>
+<path d="M82 388.0 L484 388.0" fill="none" stroke="#d8e2ec" stroke-width="1"/>
+<text x="72" y="393.0" text-anchor="end" font-weight="400" font-size="12">0.000</text>
+<path d="M82 328.25 L484 328.25" fill="none" stroke="#d8e2ec" stroke-width="1"/>
+<text x="72" y="333.25" text-anchor="end" font-weight="400" font-size="12">0.211</text>
+<path d="M82 268.5 L484 268.5" fill="none" stroke="#d8e2ec" stroke-width="1"/>
+<text x="72" y="273.5" text-anchor="end" font-weight="400" font-size="12">0.422</text>
+<path d="M82 208.75 L484 208.75" fill="none" stroke="#d8e2ec" stroke-width="1"/>
+<text x="72" y="213.75" text-anchor="end" font-weight="400" font-size="12">0.633</text>
+<path d="M82 149.0 L484 149.0" fill="none" stroke="#d8e2ec" stroke-width="1"/>
+<text x="72" y="154.0" text-anchor="end" font-weight="400" font-size="12">0.844</text>
+<text x="82.0" y="410" text-anchor="middle" font-weight="400" font-size="12">2</text>
+<text x="126.66666666666666" y="410" text-anchor="middle" font-weight="400" font-size="12">4</text>
+<text x="171.33333333333331" y="410" text-anchor="middle" font-weight="400" font-size="12">6</text>
+<text x="216.0" y="410" text-anchor="middle" font-weight="400" font-size="12">8</text>
+<text x="260.66666666666663" y="410" text-anchor="middle" font-weight="400" font-size="12">10</text>
+<text x="305.33333333333337" y="410" text-anchor="middle" font-weight="400" font-size="12">12</text>
+<text x="350.0" y="410" text-anchor="middle" font-weight="400" font-size="12">14</text>
+<text x="394.6666666666667" y="410" text-anchor="middle" font-weight="400" font-size="12">16</text>
+<text x="439.3333333333333" y="410" text-anchor="middle" font-weight="400" font-size="12">18</text>
+<text x="484.0" y="410" text-anchor="middle" font-weight="400" font-size="12">20</text>
+<text x="283.0" y="433" text-anchor="middle" font-weight="400" font-size="14">Episodes collected</text>
+<polyline points="82.00,215.69 126.67,185.66 171.33,200.50 216.00,221.78 260.67,200.07 305.33,230.13 350.00,227.76 394.67,166.70 439.33,223.28 484.00,228.16" stroke="#135FA2" stroke-width="2.5" fill="none"/>
+<circle cx="82.00" cy="215.69" r="3.2" fill="#135FA2"/>
+<circle cx="126.67" cy="185.66" r="3.2" fill="#135FA2"/>
+<circle cx="171.33" cy="200.50" r="3.2" fill="#135FA2"/>
+<circle cx="216.00" cy="221.78" r="3.2" fill="#135FA2"/>
+<circle cx="260.67" cy="200.07" r="3.2" fill="#135FA2"/>
+<circle cx="305.33" cy="230.13" r="3.2" fill="#135FA2"/>
+<circle cx="350.00" cy="227.76" r="3.2" fill="#135FA2"/>
+<circle cx="394.67" cy="166.70" r="3.2" fill="#135FA2"/>
+<circle cx="439.33" cy="223.28" r="3.2" fill="#135FA2"/>
+<circle cx="484.00" cy="228.16" r="3.2" fill="#135FA2"/>
+<polyline points="82.00,214.64 126.67,185.66 171.33,201.13 216.00,223.61 260.67,200.40 305.33,231.58 350.00,221.98 394.67,166.70 439.33,227.52 484.00,231.03" stroke="#D04D12" stroke-width="2.5" fill="none" stroke-dasharray="8 4"/>
+<circle cx="82.00" cy="214.64" r="3.2" fill="#D04D12"/>
+<circle cx="126.67" cy="185.66" r="3.2" fill="#D04D12"/>
+<circle cx="171.33" cy="201.13" r="3.2" fill="#D04D12"/>
+<circle cx="216.00" cy="223.61" r="3.2" fill="#D04D12"/>
+<circle cx="260.67" cy="200.40" r="3.2" fill="#D04D12"/>
+<circle cx="305.33" cy="231.58" r="3.2" fill="#D04D12"/>
+<circle cx="350.00" cy="221.98" r="3.2" fill="#D04D12"/>
+<circle cx="394.67" cy="166.70" r="3.2" fill="#D04D12"/>
+<circle cx="439.33" cy="227.52" r="3.2" fill="#D04D12"/>
+<circle cx="484.00" cy="231.03" r="3.2" fill="#D04D12"/>
+<polyline points="82.00,215.83 126.67,185.66 171.33,199.26 216.00,225.45 260.67,201.98 305.33,230.86 350.00,227.79 394.67,166.70 439.33,222.89 484.00,228.10" stroke="#077965" stroke-width="2.5" fill="none" stroke-dasharray="3 3"/>
+<circle cx="82.00" cy="215.83" r="3.2" fill="#077965"/>
+<circle cx="126.67" cy="185.66" r="3.2" fill="#077965"/>
+<circle cx="171.33" cy="199.26" r="3.2" fill="#077965"/>
+<circle cx="216.00" cy="225.45" r="3.2" fill="#077965"/>
+<circle cx="260.67" cy="201.98" r="3.2" fill="#077965"/>
+<circle cx="305.33" cy="230.86" r="3.2" fill="#077965"/>
+<circle cx="350.00" cy="227.79" r="3.2" fill="#077965"/>
+<circle cx="394.67" cy="166.70" r="3.2" fill="#077965"/>
+<circle cx="439.33" cy="222.89" r="3.2" fill="#077965"/>
+<circle cx="484.00" cy="228.10" r="3.2" fill="#077965"/>
+<text x="592" y="115" text-anchor="start" font-weight="700" font-size="18">Mean Huber loss</text>
+<path d="M592 388.0 L994 388.0" fill="none" stroke="#d8e2ec" stroke-width="1"/>
+<text x="582" y="393.0" text-anchor="end" font-weight="400" font-size="12">0.000</text>
+<path d="M592 328.25 L994 328.25" fill="none" stroke="#d8e2ec" stroke-width="1"/>
+<text x="582" y="333.25" text-anchor="end" font-weight="400" font-size="12">0.020</text>
+<path d="M592 268.5 L994 268.5" fill="none" stroke="#d8e2ec" stroke-width="1"/>
+<text x="582" y="273.5" text-anchor="end" font-weight="400" font-size="12">0.040</text>
+<path d="M592 208.75 L994 208.75" fill="none" stroke="#d8e2ec" stroke-width="1"/>
+<text x="582" y="213.75" text-anchor="end" font-weight="400" font-size="12">0.060</text>
+<path d="M592 149.0 L994 149.0" fill="none" stroke="#d8e2ec" stroke-width="1"/>
+<text x="582" y="154.0" text-anchor="end" font-weight="400" font-size="12">0.080</text>
+<text x="592.0" y="410" text-anchor="middle" font-weight="400" font-size="12">2</text>
+<text x="636.6666666666666" y="410" text-anchor="middle" font-weight="400" font-size="12">4</text>
+<text x="681.3333333333334" y="410" text-anchor="middle" font-weight="400" font-size="12">6</text>
+<text x="726.0" y="410" text-anchor="middle" font-weight="400" font-size="12">8</text>
+<text x="770.6666666666666" y="410" text-anchor="middle" font-weight="400" font-size="12">10</text>
+<text x="815.3333333333334" y="410" text-anchor="middle" font-weight="400" font-size="12">12</text>
+<text x="860.0" y="410" text-anchor="middle" font-weight="400" font-size="12">14</text>
+<text x="904.6666666666667" y="410" text-anchor="middle" font-weight="400" font-size="12">16</text>
+<text x="949.3333333333333" y="410" text-anchor="middle" font-weight="400" font-size="12">18</text>
+<text x="994.0" y="410" text-anchor="middle" font-weight="400" font-size="12">20</text>
+<text x="793.0" y="433" text-anchor="middle" font-weight="400" font-size="14">Episodes collected</text>
+<polyline points="592.00,166.70 636.67,338.14 681.33,321.36 726.00,367.11 770.67,345.64 815.33,330.38 860.00,364.94 904.67,326.12 949.33,359.81 994.00,333.71" stroke="#135FA2" stroke-width="2.5" fill="none"/>
+<circle cx="592.00" cy="166.70" r="3.2" fill="#135FA2"/>
+<circle cx="636.67" cy="338.14" r="3.2" fill="#135FA2"/>
+<circle cx="681.33" cy="321.36" r="3.2" fill="#135FA2"/>
+<circle cx="726.00" cy="367.11" r="3.2" fill="#135FA2"/>
+<circle cx="770.67" cy="345.64" r="3.2" fill="#135FA2"/>
+<circle cx="815.33" cy="330.38" r="3.2" fill="#135FA2"/>
+<circle cx="860.00" cy="364.94" r="3.2" fill="#135FA2"/>
+<circle cx="904.67" cy="326.12" r="3.2" fill="#135FA2"/>
+<circle cx="949.33" cy="359.81" r="3.2" fill="#135FA2"/>
+<circle cx="994.00" cy="333.71" r="3.2" fill="#135FA2"/>
+<polyline points="592.00,311.47 636.67,373.76 681.33,336.59 726.00,361.98 770.67,348.39 815.33,344.71 860.00,363.76 904.67,329.83 949.33,356.51 994.00,333.27" stroke="#D04D12" stroke-width="2.5" fill="none" stroke-dasharray="8 4"/>
+<circle cx="592.00" cy="311.47" r="3.2" fill="#D04D12"/>
+<circle cx="636.67" cy="373.76" r="3.2" fill="#D04D12"/>
+<circle cx="681.33" cy="336.59" r="3.2" fill="#D04D12"/>
+<circle cx="726.00" cy="361.98" r="3.2" fill="#D04D12"/>
+<circle cx="770.67" cy="348.39" r="3.2" fill="#D04D12"/>
+<circle cx="815.33" cy="344.71" r="3.2" fill="#D04D12"/>
+<circle cx="860.00" cy="363.76" r="3.2" fill="#D04D12"/>
+<circle cx="904.67" cy="329.83" r="3.2" fill="#D04D12"/>
+<circle cx="949.33" cy="356.51" r="3.2" fill="#D04D12"/>
+<circle cx="994.00" cy="333.27" r="3.2" fill="#D04D12"/>
+<polyline points="592.00,289.97 636.67,370.57 681.33,326.99 726.00,360.59 770.67,341.67 815.33,349.05 860.00,363.14 904.67,325.04 949.33,348.77 994.00,329.12" stroke="#077965" stroke-width="2.5" fill="none" stroke-dasharray="3 3"/>
+<circle cx="592.00" cy="289.97" r="3.2" fill="#077965"/>
+<circle cx="636.67" cy="370.57" r="3.2" fill="#077965"/>
+<circle cx="681.33" cy="326.99" r="3.2" fill="#077965"/>
+<circle cx="726.00" cy="360.59" r="3.2" fill="#077965"/>
+<circle cx="770.67" cy="341.67" r="3.2" fill="#077965"/>
+<circle cx="815.33" cy="349.05" r="3.2" fill="#077965"/>
+<circle cx="860.00" cy="363.14" r="3.2" fill="#077965"/>
+<circle cx="904.67" cy="325.04" r="3.2" fill="#077965"/>
+<circle cx="949.33" cy="348.77" r="3.2" fill="#077965"/>
+<circle cx="994.00" cy="329.12" r="3.2" fill="#077965"/>
+<text x="34" y="473" text-anchor="start" font-weight="400" font-size="14">Changing demand and exploration affect both panels. Use the paired validation results to compare policies.</text>
+</g></svg>

@@ -2,12 +2,29 @@
 
 Can a controller reduce overload while protecting legitimate users, including busy users and devices sending a mix of genuine and harmful traffic?
 
+**[Phase 6C.1 · One decision under congestion](phase6c1/README.md)** compared five UDP budgets across 160 paired simulation runs. With harmful demand present, only one of 16 eligible groups had a change that improved timely genuine delivery by at least one percentage point and passed all four safeguards. Both simple rules selected the original 80% budget on every eligible held-out group. **Keep Phase 5.** [All comparisons](phase6c1/evidence/comparison.svg) · [Reward check](phase6c1/evidence/reward.csv) · [Reproduce](phase6c1/README.md#reproduce)
+
+**[Phase 6B.4 · Network diagnosis and service-aware learning](phase6b4/README.md)** traced interactive requests in both directions and tested complete UDP updates as a learning signal. In 132 runs, none of the three service models met all five requirements. **Phase 5 remains the fallback.** One model removed limits whenever given a choice. See the [comparison chart](phase6b4/evidence/validation.svg), [diagnostic results](phase6b4/evidence/diagnostics.csv) and [reproduction steps](phase6b4/README.md#reproduce).
+
+**[Phase 6B.3 · More choices under congestion](phase6b3/README.md)** increased the share of scored training steps with distinct actions from 28.2% to 75.2%. All three models reduced ordinary delivery on actively compromised devices relative to Phase 5. **Keep Phase 5 as the fallback.** Even the matched normal controls missed the 95% reply target. See the [192-run design](phase6b3/protocol.md), [training curves](phase6b3/evidence/learning.svg), [validation results](phase6b3/evidence/validation.csv) and [reproduction steps](phase6b3/README.md#reproduce).
+
+**[Phase 6B · Live RL training and validation](phase6b/README.md)** trained Dueling Double DQN three times in Simu5G. None of six checkpoints preserved both genuine-service measures while keeping harmful delivery at or below Phase 5. The rule remains the fallback. See the [validation results](phase6b/evidence/validation.csv), [training curves](phase6b/evidence/learning.svg) and [141-run protocol](phase6b/protocol.md).
+
+**[Phase 6A · Live environment for RL](phase6a/README.md)** connects a Python policy to Simu5G. In 24 development runs, 152 of 482 decision points had both distinct choices and a usable score. The rule baseline beat safe random choice on score in three of four matched pairs. [Timing](phase6a/evidence/clock.csv) and [genuine-service checks](phase6a/evidence/paired.csv) motivated the Phase 6B checks.
+
+**[Phase 5 · Intent and safety](phase5/README.md)** runs three service priorities through an enforced safety check. Both normal controls missed the deadline target. See the [CPOMDP and worked decision](phase5/README.md#cpomdp-for-the-learning-stage), [operator example](phase5/example.json) and [verified comparisons](phase5/evidence/paired.csv). This deterministic controller is the reference for learned policies.
+
+**[Phase 4C · Capacity calibration](phase4c/README.md)** compares 10, 20 and 100 Mbps server links with fixed and scaled genuine demand. Follow the [build and pilot commands](phase4c/README.md#reproduce) to run both stages.
+
+**[Phase 4B · When should a restriction end?](phase4b/README.md)** We replayed the same simulation up to a decision and compared keeping the current limits with releasing them. Keeping limits reduced queue pressure, but ordinary traffic from compromised devices suffered. The [81-run development study](phase4b/evidence/runs.csv) also checks source-port reuse, handovers, delayed commands, interactive service, scheduling and model shortcuts.
+
 **[Phase 4 · Predict overload one second ahead](phase4/README.md)** uses three seconds of router observations to estimate each device’s risk of exceeding its fair share during congestion. The pilot compares predictions with actual overload and separately checks what happens when a genuine crowd looks identical to an attack. The score triggers no restrictions.
 
-[Phase 3B · Same flow vs separate flows](phase3b/README.md) asks whether a device can keep its ordinary service while sending harmful traffic. We compare no limit, one shared device limit and individual flow limits inside that same device budget. These are rule-based baselines. The RL policy and intent enforcement are future work.
+[Phase 3B · Same flow vs separate flows](phase3b/README.md) asks whether a device can keep its ordinary service while sending harmful traffic. We compare no limit, one shared device limit and individual flow limits inside that same device budget. These are rule-based baselines.
 
 | Goal | Where to start |
 |---|---|
+| Understand the keep/release trade-off or reproduce Phase 4B | [Findings](phase4b/README.md) · [Commands](phase4b/README.md#reproduce) · [Paired results](phase4b/evidence/pairs.csv) |
 | Reproduce the 64-run risk pilot and see its limitations | [Phase 4 results](phase4/README.md#what-the-pilot-found) and [commands](phase4/README.md#reproduce) |
 | Compare both layouts and see what happens to a compromised UE | [Phase 3B guide](phase3b/README.md) |
 | Revisit the original one-flow mitigation pilot | [Phase 3 guide](phase3/README.md) |
@@ -18,6 +35,15 @@ Can a controller reduce overload while protecting legitimate users, including bu
 | Run the older single-cell examples | [Legacy scenarios](#legacy-scenarios) |
 
 ## Quick start
+
+With the sibling Python checkout and [pinned environment](phase4/README.md#reproduce), run five matched 19-second smoke episodes and replay them.
+
+```bash
+./simulate build Phase6B4
+./simulate phase6c1 --jobs 2
+```
+
+See the [budget study](phase6c1/README.md#reproduce) for the 160-run pilot and the [training guide](phase6b4/README.md#reproduce) for the earlier 132-run pilot or an incremental build with local Phase 6A dependencies. The launcher checks simulator source hashes. For earlier compatible experiments, pass `--image 5g-enabled-ibn-simulation:phase6b4` to use the current build. The additional path and message logs are opt-in.
 
 Keep the two checkouts side by side. This repository runs the network and generates traffic. `5G-enabled-IBN_code` verifies the raw runs and builds the analysis tables. If the code checkout is elsewhere, set `IBN_CODE_DIR` to its absolute path. The launcher uses its `.venv` when available, otherwise the current Python interpreter.
 

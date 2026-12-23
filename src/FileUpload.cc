@@ -1,4 +1,5 @@
 #include <set>
+#include "ServiceReports.h"
 #include "inet/applications/tcpapp/TcpSessionApp.h"
 #include "inet/common/packet/Packet.h"
 
@@ -27,6 +28,7 @@ class FileUpload : public inet::TcpSessionApp, public cListener
 
     void connect() override {
         attempted = simTime();
+        ServiceReports::local().upload(par("sinkIndex").intValue(),simTime().inUnit(SIMTIME_NS),sendBytes,true);
         TcpSessionApp::connect();
     }
 
@@ -41,7 +43,9 @@ class FileUpload : public inet::TcpSessionApp, public cListener
     }
 
     void receiveSignal(cComponent *, simsignal_t, cObject *value, cObject *) override {
-        delivered += check_and_cast<inet::Packet *>(value)->getByteLength();
+        auto bytes = check_and_cast<inet::Packet *>(value)->getByteLength();
+        delivered += bytes;
+        ServiceReports::local().upload(par("sinkIndex").intValue(),simTime().inUnit(SIMTIME_NS),bytes,false);
         if (delivered == sendBytes)
             completed = simTime();
     }

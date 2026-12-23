@@ -7,7 +7,16 @@ image=5g-enabled-ibn-simulation:local
 usage() {
     cat <<'EOF'
 Usage:
-  ./simulate build [Phase2|Phase3|Phase3B]
+  ./simulate phase4c|phase5|phase6a [--pilot | --analyze DIR] [--jobs N]
+  ./simulate phase6b [--pilot | --resume DIR | --analyze DIR] [--jobs N]
+  ./simulate phase6b3 [--pilot | --calibrate | --resume DIR | --analyze DIR] [--jobs N]
+  ./simulate phase6b4 [--pilot | --diagnose | --resume DIR | --analyze DIR] [--jobs N]
+  ./simulate phase6c1 [--pilot | --resume DIR | --analyze DIR] [--jobs N] [--collect-only]
+  ./simulate phase5 --intents phase5/example.json
+  ./simulate build [Phase2|Phase3|Phase3B|Phase4B|Phase5|Phase6A|Phase6B4]
+  ./simulate phase4b [--pilot | --checks | --radio | --extensions | --identity | --analyze DIR] [--jobs N]
+  ./simulate phase4b --replay PHASE3B PHASE4
+  ./simulate phase4b --scores --models PHASE4 REPLAY
   ./simulate phase4 --pilot | --resume DIR | --analyze DIR [--jobs N] [--simulate-only]
   ./simulate phase3b [--pilot] [--jobs N] [--seed N] [--seconds N] [--scenario mixed|attack|control|busy|flash|normal]
   ./simulate phase3b --resume DIR | --analyze DIR
@@ -32,7 +41,7 @@ EOF
 mode=${1:---help}
 case "$mode" in
     help|-h|--help) usage; exit 0 ;;
-    phase3|phase3b|phase4)
+    phase3|phase3b|phase4|phase4b|phase4c|phase5|phase6a|phase6b|phase6b3|phase6b4|phase6c1)
         shift
         cd "$repo_dir"
         exec python3 -m "$mode" "$@"
@@ -46,7 +55,7 @@ case "$mode" in
         exec python3 -m phase2 "$@"
         ;;
     build)
-        if [[ ${2:-} == Phase2 || ${2:-} == Phase3 || ${2:-} == Phase3B ]]; then
+        if [[ ${2:-} == Phase2 || ${2:-} == Phase3 || ${2:-} == Phase3B || ${2:-} == Phase4B || ${2:-} == Phase5 || ${2:-} == Phase6A || ${2:-} == Phase6B4 ]]; then
             image=5g-enabled-ibn-simulation:${2,,}
             shift
         fi

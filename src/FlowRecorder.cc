@@ -54,6 +54,7 @@ class FlowRecorder : public cSimpleModule, public cListener
 
     std::deque<Flow> flows;
     std::unordered_map<int, size_t> byPort;
+    bool sessionMode = false;
     simtime_t interval, lastFlush;
     cMessage *tick = nullptr;
     simsignal_t sentSignal, receivedSignal;
@@ -72,6 +73,7 @@ class FlowRecorder : public cSimpleModule, public cListener
             for (int index = 0; index < network->par("numUe").intValue(); ++index) {
                 auto *ue = network->getSubmodule("ue", index);
                 auto *app = ue->getSubmodule("app", service);
+                if (app->hasPar("sessionPorts") && *app->par("sessionPorts").stringValue()) sessionMode = true;
                 int port = app->par("localPort").intValue();
                 if (!byPort.emplace(port, flows.size()).second)
                     throw cRuntimeError("Duplicate UDP source port %d", port);
@@ -96,6 +98,9 @@ class FlowRecorder : public cSimpleModule, public cListener
         bool sending = signal == sentSignal;
         int port = sending ? source->par("localPort").intValue()
                            : packet->getTag<inet::L4PortInd>()->getSrcPort();
+        // Offline vector accounting only. Router rules never use this key.
+        if (!sending && sessionMode && std::sscanf(packet->getName(), "flow%d-", &port) != 1)
+            throw cRuntimeError("Missing recording key");
         auto& flow = flows.at(byPort.at(port));
         auto& window = flow.window;
         if (sending) {

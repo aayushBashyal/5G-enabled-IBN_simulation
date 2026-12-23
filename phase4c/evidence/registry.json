@@ -1,0 +1,22 @@
+{
+  "analysis": {
+    "audit4b": "6d9b73f6be590dc631e2d8ad5efaf442b866a7dc7767acc3b366a40d6a900787",
+    "audit5": "8bfd46ff7da371ce0d46dd15acb86b5c086fa9c48820cbbe4d6697f4a08dc650",
+    "enforcement": "ba75e83b5dfda92a08b0ce04942282e50fc105bd89fc13b4680e9f143a412faf",
+    "phase3": "0af79043bed6ad77facd5344fd5e233131a774155745029491200167306c18ea",
+    "phase4b": "931c0e966fd4bbec28a57c1be3ab34bf37575bedfe6dc2228d567608b1e8747f"
+  },
+  "controller": {
+    "live.py": "1d9ba6653dec37f5a7295be1f50c9190fcbb4d7a831ba7fd755a7017794e2333",
+    "live4b.py": "bfb72c1007a63594fcd0c54cee22e3c82e9e99d04201d5c91ac2e648bc43d250",
+    "risk.py": "2f96129406d0fe73aa898f6e381f9e7fd80751b180778c42f71323947d203f20"
+  },
+  "image": "sha256:bede1ecae07f8aa434507ccb25ef330d166f90ed09381b8ea4442b11bb4c8e7c",
+  "plan": "d878010d24901643ad48e02e1b0ab583c487082047bc932c4a9d5a860601089e",
+  "provenance_sha256": "4d7c8caca809e89d58ce3e97cec58c8704c01f0f1c098bd420e54f12e6a5c54c",
+  "reports": {
+    "blocks.csv": "bc1386fb38e0658f1201319b2c229679e74a5ae757808a07dc700825607f4b79",
+    "runs.csv": "6086a590e6ba1e51f5f021601fef7abe101def8e4359065f62fdd5efab24b73c"
+  },
+  "stage": "phase4c"
+}

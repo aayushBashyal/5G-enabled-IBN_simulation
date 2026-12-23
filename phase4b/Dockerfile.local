@@ -1,0 +1,11 @@
+# Fast offline rebuild when the pinned Phase 3B toolchain is already available.
+FROM 5g-enabled-ibn-simulation:phase3b
+WORKDIR /workspace/RL_5G_AttackMitigation
+COPY src/ src/
+RUN source /opt/omnetpp-6.3.0/setenv && \
+    opp_makemake -f --deep -o RL_5G_AttackMitigation --make-so \
+    -I/workspace/inet4.5/src -I/workspace/Simu5G/src \
+    -L/workspace/inet4.5/src -L/workspace/Simu5G/src -lINET -lsimu5g && \
+    make -j4 MODE=release
+COPY simulations/ simulations/
+WORKDIR /workspace/RL_5G_AttackMitigation/simulations

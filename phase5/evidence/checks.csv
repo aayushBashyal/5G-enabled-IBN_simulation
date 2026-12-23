@@ -1,0 +1,18 @@
+test,passed
+0-same-latency matched until first change,True
+0-same-continuity matched until first change,True
+0-separate-latency matched until first change,True
+0-separate-continuity matched until first change,True
+7-same-latency matched until first change,True
+7-same-continuity matched until first change,True
+7-separate-latency matched until first change,True
+7-separate-continuity matched until first change,True
+intent changes enforcement,True
+matched purpose twins,True
+blocked proposal never transmitted,True
+conflict makes no installation,True
+expired identity and authorization,True
+pending and stale response,True
+telemetry resets history,True
+goal update resets history,True
+no edge pressure no policing,True

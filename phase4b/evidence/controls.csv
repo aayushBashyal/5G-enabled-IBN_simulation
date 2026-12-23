@@ -1,0 +1,13 @@
+experiment,left,right,test,passed
+checks,scale25,scale50,"identical demand timestamps, sizes and purposes",True
+checks,scale50,scale100,"identical demand timestamps, sizes and purposes",True
+checks,few,distributed,"identical demand timestamps, sizes and purposes",True
+checks,attack,control,equivalent actions and delivery,True
+checks,reference,swapped,equivalent actions and delivery,True
+scores,attack-adaptive,control-adaptive,equivalent actions and delivery,True
+scores,attack-frozen,control-frozen,equivalent actions and delivery,True
+scores,attack-aware,control-aware,equivalent actions and delivery,True
+extensions,requested-fifo,redundant-fifo,equivalent actions and delivery,True
+extensions,requested-rr,redundant-rr,equivalent actions and delivery,True
+identity,unknown_flow,all_known,unregistered child obeys parent,True
+identity,late_binding,all_known,expire and reject delayed command,True

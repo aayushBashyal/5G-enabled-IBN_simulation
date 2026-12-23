@@ -1,0 +1,11 @@
+run,ue,time_s,old,new,during_demand,ordinary_in_window,ordinary_delivered,ordinary_policed,restricted_ms
+handover,0,1.05001,1,2,1,12,12,0,0.0
+handover,0,16.05001,2,1,0,0,0,0,0.0
+handover,1,5.05001,2,1,1,10,10,0,0.0
+handover,2,1.05001,1,2,1,16,16,0,0.0
+handover,3,2.05001,1,2,1,9,6,0,0.0
+handover,3,16.05001,2,1,0,0,0,0,0.0
+handover_normal,0,2.05001,1,2,1,6,6,0,0.0
+handover_normal,1,3.05001,2,1,1,9,9,0,0.0
+handover_normal,2,2.05001,1,2,1,10,10,0,0.0
+handover_normal,3,2.05001,1,2,1,9,9,0,0.0

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 592" width="1120" height="592" role="img" aria-labelledby="title desc">
+<title id="title">Matched differences from Phase 5</title>
+<desc id="desc">Five checks with positive changes in the beneficial direction. Only service fits are eligible.</desc>
+<rect width="1120" height="592" fill="#fff"/>
+<g font-family="DejaVu Sans,sans-serif">
+<text x="28" y="39" font-size="24" font-weight="700" fill="#15304b" text-anchor="start">6B.4   /   Service protection compared with Phase 5</text>
+<text x="28" y="69" font-size="16" font-weight="400" fill="#15304b" text-anchor="start">Percentage-point differences across three seed families and two timings. Positive values favor the listed policy.</text>
+<text x="293" y="111" font-size="15" font-weight="700" fill="#15304b" text-anchor="middle">Genuine on time</text>
+<text x="293" y="131" font-size="14" font-weight="400" fill="#15304b" text-anchor="middle">increase</text>
+<text x="473" y="111" font-size="15" font-weight="700" fill="#15304b" text-anchor="middle">Ordinary on</text>
+<text x="473" y="131" font-size="14" font-weight="400" fill="#15304b" text-anchor="middle">compromised UEs</text>
+<text x="653" y="111" font-size="15" font-weight="700" fill="#15304b" text-anchor="middle">Harmful delivery</text>
+<text x="653" y="131" font-size="14" font-weight="400" fill="#15304b" text-anchor="middle">reduction</text>
+<text x="833" y="111" font-size="15" font-weight="700" fill="#15304b" text-anchor="middle">Queue pressure</text>
+<text x="833" y="131" font-size="14" font-weight="400" fill="#15304b" text-anchor="middle">reduction</text>
+<text x="1013" y="111" font-size="15" font-weight="700" fill="#15304b" text-anchor="middle">Weakest 10%</text>
+<text x="1013" y="131" font-size="14" font-weight="400" fill="#15304b" text-anchor="middle">increase</text>
+<text x="28" y="121" font-size="16" font-weight="700" fill="#15304b" text-anchor="start">Policy</text>
+<text x="28" y="175" font-size="16" font-weight="400" fill="#15304b" text-anchor="start">Release</text>
+<rect x="207" y="148" width="172" height="41" rx="4" fill="#dbf2eb"/>
+<text x="293" y="175" font-size="17" font-weight="700" fill="#005548" text-anchor="middle">+0.86</text>
+<rect x="387" y="148" width="172" height="41" rx="4" fill="#dbf2eb"/>
+<text x="473" y="175" font-size="17" font-weight="700" fill="#005548" text-anchor="middle">+7.41</text>
+<rect x="567" y="148" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="653" y="175" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-16.66</text>
+<rect x="747" y="148" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="833" y="175" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-33.33</text>
+<rect x="927" y="148" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="1013" y="175" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.99</text>
+<text x="28" y="221" font-size="16" font-weight="400" fill="#15304b" text-anchor="start">6B.3 fit 37</text>
+<rect x="207" y="194" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="293" y="221" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.93</text>
+<rect x="387" y="194" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="473" y="221" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.66</text>
+<rect x="567" y="194" width="172" height="41" rx="4" fill="#dbf2eb"/>
+<text x="653" y="221" font-size="17" font-weight="700" fill="#005548" text-anchor="middle">+1.55</text>
+<rect x="747" y="194" width="172" height="41" rx="4" fill="#edf2f6"/>
+<text x="833" y="221" font-size="17" font-weight="700" fill="#15304b" text-anchor="middle">0.00</text>
+<rect x="927" y="194" width="172" height="41" rx="4" fill="#dbf2eb"/>
+<text x="1013" y="221" font-size="17" font-weight="700" fill="#005548" text-anchor="middle">+0.10</text>
+<text x="28" y="267" font-size="16" font-weight="700" fill="#15304b" text-anchor="start">Service 11</text>
+<rect x="207" y="240" width="172" height="41" rx="4" fill="#dbf2eb"/>
+<text x="293" y="267" font-size="17" font-weight="700" fill="#005548" text-anchor="middle">+0.86</text>
+<rect x="387" y="240" width="172" height="41" rx="4" fill="#dbf2eb"/>
+<text x="473" y="267" font-size="17" font-weight="700" fill="#005548" text-anchor="middle">+7.41</text>
+<rect x="567" y="240" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="653" y="267" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-16.66</text>
+<rect x="747" y="240" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="833" y="267" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-33.33</text>
+<rect x="927" y="240" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="1013" y="267" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.99</text>
+<text x="28" y="313" font-size="16" font-weight="700" fill="#15304b" text-anchor="start">Service 23</text>
+<rect x="207" y="286" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="293" y="313" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.40</text>
+<rect x="387" y="286" width="172" height="41" rx="4" fill="#dbf2eb"/>
+<text x="473" y="313" font-size="17" font-weight="700" fill="#005548" text-anchor="middle">+2.29</text>
+<rect x="567" y="286" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="653" y="313" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-11.81</text>
+<rect x="747" y="286" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="833" y="313" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-26.09</text>
+<rect x="927" y="286" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="1013" y="313" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.62</text>
+<text x="28" y="359" font-size="16" font-weight="700" fill="#15304b" text-anchor="start">Service 37</text>
+<rect x="207" y="332" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="293" y="359" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.09</text>
+<rect x="387" y="332" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="473" y="359" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.07</text>
+<rect x="567" y="332" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="653" y="359" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-8.64</text>
+<rect x="747" y="332" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="833" y="359" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-26.81</text>
+<rect x="927" y="332" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="1013" y="359" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.60</text>
+<text x="28" y="405" font-size="16" font-weight="400" fill="#15304b" text-anchor="start">Oracle 11</text>
+<rect x="207" y="378" width="172" height="41" rx="4" fill="#dbf2eb"/>
+<text x="293" y="405" font-size="17" font-weight="700" fill="#005548" text-anchor="middle">+0.10</text>
+<rect x="387" y="378" width="172" height="41" rx="4" fill="#dbf2eb"/>
+<text x="473" y="405" font-size="17" font-weight="700" fill="#005548" text-anchor="middle">+3.44</text>
+<rect x="567" y="378" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="653" y="405" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-7.31</text>
+<rect x="747" y="378" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="833" y="405" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-23.91</text>
+<rect x="927" y="378" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="1013" y="405" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.04</text>
+<text x="28" y="451" font-size="16" font-weight="400" fill="#15304b" text-anchor="start">Oracle 23</text>
+<rect x="207" y="424" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="293" y="451" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-1.10</text>
+<rect x="387" y="424" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="473" y="451" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-2.46</text>
+<rect x="567" y="424" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="653" y="451" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-7.45</text>
+<rect x="747" y="424" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="833" y="451" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-15.94</text>
+<rect x="927" y="424" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="1013" y="451" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.36</text>
+<text x="28" y="497" font-size="16" font-weight="400" fill="#15304b" text-anchor="start">Oracle 37</text>
+<rect x="207" y="470" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="293" y="497" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.74</text>
+<rect x="387" y="470" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="473" y="497" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-1.54</text>
+<rect x="567" y="470" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="653" y="497" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-5.31</text>
+<rect x="747" y="470" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="833" y="497" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-18.84</text>
+<rect x="927" y="470" width="172" height="41" rx="4" fill="#fde6dc"/>
+<text x="1013" y="497" font-size="17" font-weight="700" fill="#8e3313" text-anchor="middle">-0.77</text>
+<text x="28" y="548" font-size="15" font-weight="700" fill="#15304b" text-anchor="start">Only the three service fits can qualify. Every check must be nonnegative before rounding.</text>
+<text x="28" y="574" font-size="14" font-weight="400" fill="#15304b" text-anchor="start">Oracle fits use simulator labels for training. The weakest group is ranked by timely genuine demand served.</text>
+</g></svg>

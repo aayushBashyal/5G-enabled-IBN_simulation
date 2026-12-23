@@ -1,0 +1,76 @@
+{
+  "analysis": {
+    "audit4b": "6d9b73f6be590dc631e2d8ad5efaf442b866a7dc7767acc3b366a40d6a900787",
+    "audit5": "8bfd46ff7da371ce0d46dd15acb86b5c086fa9c48820cbbe4d6697f4a08dc650",
+    "audit6a": "7bacbedfa9118608dbbd990551518cab218140c19fd5060916db77116d792cdd",
+    "env6a": "b0851a07da3c079bb311c517cdc2bf20135fc269218ab94aa08adff5ce33d01a",
+    "intent5": "f66e1417bded055c9578dbb2f1ade254b3ce325f4b5497853a933be23153a275",
+    "phase4b": "931c0e966fd4bbec28a57c1be3ab34bf37575bedfe6dc2228d567608b1e8747f"
+  },
+  "controller": {
+    "enforcement.py": "ba75e83b5dfda92a08b0ce04942282e50fc105bd89fc13b4680e9f143a412faf",
+    "env6a.py": "b0851a07da3c079bb311c517cdc2bf20135fc269218ab94aa08adff5ce33d01a",
+    "intent5.py": "f66e1417bded055c9578dbb2f1ade254b3ce325f4b5497853a933be23153a275",
+    "live.py": "1d9ba6653dec37f5a7295be1f50c9190fcbb4d7a831ba7fd755a7017794e2333",
+    "live4b.py": "bfb72c1007a63594fcd0c54cee22e3c82e9e99d04201d5c91ac2e648bc43d250",
+    "live6a.py": "cda105dc3df0ce065af28f6901d71a91fbaf704c2522013bbf4e75afa61fd437",
+    "phase3.py": "0af79043bed6ad77facd5344fd5e233131a774155745029491200167306c18ea",
+    "risk.py": "2f96129406d0fe73aa898f6e381f9e7fd80751b180778c42f71323947d203f20"
+  },
+  "features": [
+    "load",
+    "peak",
+    "median",
+    "active_fraction",
+    "restricted",
+    "cap_fraction",
+    "queue",
+    "drops",
+    "ttl",
+    "budget",
+    "target",
+    "reply",
+    "udp",
+    "tcp",
+    "tcp_present",
+    "previous_valid",
+    "release",
+    "hold",
+    "session",
+    "flow"
+  ],
+  "image": "sha256:f5874f4419e00dcabeeb6e5ececfbda30acc7ffaed85b51281bc7b7d838eb2a9",
+  "numpy": "2.5.5",
+  "plan": "33ca8ed2dfb0dfc14c166f537dfb75b73c655ccb19b86f451858218b042f6f3f",
+  "provenance_sha256": "071cb2bfffcf52ef247e8eba722da852a46e863026b11ad4cf5cbd1d703f9c57",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "reports": {
+    "clock.csv": "b09881c0792664fcfa682842d27fbd7383a7310420164ad033f3f5ed716e00a2",
+    "coverage.csv": "49110745d3dc9cd8f3b55c97c45e50f85e0f9a15215cd19d9ee3b872b7eb48c5",
+    "paired.csv": "883a3956dda50a786d8ec3786e4de6251b2702159fdc27ec643c64414953ce4b",
+    "runs.csv": "c8202b3a769bdc822c675db6e603e417a05e9dcd04dcae98d8117e50cb7d85fe"
+  },
+  "stage": "phase6a",
+  "weights": {
+    "equal": [
+      1,
+      1,
+      1
+    ],
+    "reply": [
+      3,
+      1,
+      1
+    ],
+    "tcp": [
+      1,
+      1,
+      3
+    ],
+    "udp": [
+      1,
+      3,
+      1
+    ]
+  }
+}

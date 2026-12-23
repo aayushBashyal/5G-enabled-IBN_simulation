@@ -1,0 +1,7 @@
+run,cell_seconds,high70,high80,high90,local_pressure_cell_seconds
+combined,30,13,0,0,12
+edge,30,1,0,0,12
+handover,30,4,0,0,12
+handover_normal,30,0,0,0,0
+ordinary,30,0,0,0,0
+radio_only,30,21,1,0,0
