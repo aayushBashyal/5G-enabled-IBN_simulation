@@ -4,6 +4,37 @@
 
 Yo Phase 3 ma rule-based controller chha. Future detector le risk estimate garnechha, RL le action propose garnechha, ani intent constraints le kun action allowed chha bhanera check garnechha. Ahile classifier, confidence score, reward, trained RL policy wa complete IBN system chhaina.
 
+## Pilot results
+
+**Router le attack traffic ghataayo. Tara eutai socket bata genuine ra attack packet aauda genuine packets pani rokiye.** In the mixed case, the share of genuine demand served on actively attacking devices fell in all three seeds. The experiment verifies that the controller changed the network. It leaves genuine service protection as an open problem.
+
+The main comparison covers 36 runs of 150 seconds plus a 2 s drain. Values below are equal-weight means across the three seed families. Each pair uses the same full attack seconds in the mixed scenario at the target.
+
+| Metric during mixed overload | PASS | Adaptive |
+|---|---:|---:|
+| Attack payload reaching target | 6.835 Mbps | 4.181 Mbps |
+| Legitimate UDP goodput | 2.426 Mbps | 2.414 Mbps |
+| Genuine demand served for active attack sources | 56.68% | 34.56% |
+| All genuine UDP demand served | 68.97% | 68.66% |
+| Mean delay among delivered genuine packets | 69.46 ms | 57.65 ms |
+| Sent genuine packets missing the 2 s deadline | 16.21% | 19.41% |
+
+Attack throughput fell 38.8% relative to the PASS mean. The paired legitimate goodput change was −0.012 Mbps (SD 0.064, exploratory 95% interval −0.172 to +0.148 Mbps). A lower delay among survivors came with more deadline misses. The data do not establish an overall goodput improvement.
+
+| Seed | Active-source genuine demand served, PASS → adaptive | Legitimate goodput, PASS → adaptive (Mbps) |
+|---|---:|---:|
+| 0 | 48.02% → 28.95% | 2.573 → 2.572 |
+| 1 | 54.10% → 33.23% | 2.183 → 2.229 |
+| 2 | 67.91% → 41.49% | 2.521 → 2.440 |
+
+**Genuine users only.** Whole-run genuine target UDP demand served was unchanged for normal (99.76%) and busy (91.54%). It fell from 73.87% to 63.79% for the adaptive flash crowd and from 76.77% to 59.25% for the unresponsive genuine crowd. A high-rate rule cannot infer intent in the matched control. Both policies produced identical observations, decisions and physical outcomes for attack and control in all three seeds.
+
+**Enforcement.** All 18 PASS traces matched the Phase 2B reference. The independent audit checked 5,364 command batches and 4,916 per-flow installations, including renewals. Of these, 4,880 actually dropped packets. There were 4,501 replacements, 392 releases and 23 expiries. In the mixed scenario, the first policed attack packet occurred a median 1.146 s after onset across 11 intervals. Both policies reached the recovery criterion in 7 of 11 intervals. Two intervals lacked two full follow-up windows. Intervals within a seed are correlated.
+
+**Short checks.** Separate 60 s seed 7 checks covered four policies on busy, flash and mixed traffic. In busy traffic the static cap cut genuine demand served from 89.52% to 77.00%. Fair and adaptive produced the same service outcomes in these three checks. They provide no evidence of a benefit specific to the congestion trigger.
+
+The original pilot used simulation commit `1461e1d`, controller `2fedc50` and analysis `bc585fd`. After interruption, 24 complete runs were retained and the remaining 12 ran with the same source hashes and image. Incomplete attempts were archived and excluded. The later launcher adds a resume command for new pilots. The recorded image reused the local Phase 1 dependency build and recompiled the project. The standard build below can produce a different image ID. Check the PASS reference when comparing builds.
+
 ## Try it
 
 Keep `5G-enabled-IBN_simulation` and `5G-enabled-IBN_code` side by side, or set `IBN_CODE_DIR` to the code checkout. Use Linux, Docker, Git and Python 3.10+. Run from the simulation repo. Only the Python standard library is needed.
