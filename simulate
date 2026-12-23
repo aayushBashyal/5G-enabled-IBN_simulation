@@ -10,6 +10,8 @@ Usage:
   ./simulate build [Phase2|Phase3]
   ./simulate phase3 [--seed N] [--seconds N] [--scenario mixed|all|...]
                     [--policies pass adaptive static fair] [--pilot] [--jobs N]
+  ./simulate phase3 --resume PILOT_DIR [--jobs N]
+  ./simulate phase3 --analyze EXPERIMENT_DIR [--reference PHASE2B_DIR]
   ./simulate phase2 [--scenario normal|busy|attack|mixed|all] [--seed N]
                     [--seconds N] [--pilot] [--jobs N] [--help]
   ./simulate phase2b [--scenario normal|busy|flash|control|attack|mixed|all]

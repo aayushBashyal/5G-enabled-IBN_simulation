@@ -2,10 +2,11 @@
 
 Can a controller reduce overload while protecting legitimate users, including busy users and devices sending a mix of genuine and harmful traffic?
 
-**Start with [Phase 2 explained in English and Roman Nepali](phase2/README.md).** [Phase 2B](phase2/README.md#phase-2b) adds TCP uploads and a feedback experiment that compares a genuine crowd with distributed overload. Both pilots measure service before mitigation. Reinforcement learning (RL) and intent-based networking (IBN) control are planned for later experiments.
+**[Phase 3 · Live router control](phase3/README.md)** connects the 5G simulator to a Python controller. It compares doing nothing with temporary per-flow limits during congestion. Read [Phase 2](phase2/README.md) for how we generate and measure traffic and [Phase 2B](phase2/README.md#phase-2b) for TCP uploads and genuine crowds. The current policies are rule-based. The detector, RL policy and full intent layer are future work.
 
 | Goal | Where to start |
 |---|---|
+| Run live mitigation or read the pilot findings | [Phase 3 guide](phase3/README.md) |
 | Run a short mixed workload | [Quick start](#quick-start) |
 | Compare TCP uploads and UDP application behaviour | [Phase 2B](phase2/README.md#phase-2b) |
 | Understand the results and reviewer concerns | [Phase 2 guide](phase2/README.md) |
@@ -17,6 +18,15 @@ Can a controller reduce overload while protecting legitimate users, including bu
 Keep the two checkouts side by side. This repository runs the network and generates traffic. `5G-enabled-IBN_code` verifies the raw runs and builds the analysis tables. If the code checkout is elsewhere, set `IBN_CODE_DIR` to its absolute path. The launcher uses its `.venv` when available, otherwise the current Python interpreter.
 
 Use Linux x86-64 with Git, Python 3.10+ and [Docker Engine](https://docs.docker.com/engine/install/). Run commands from the repository root. The first build needs internet access. Rebuild after changing simulator sources or configuration.
+
+For a 30-second Phase 3 comparison, keep both repositories available and run the commands below. Open the printed analysis folder and read `paired.csv` for the changes in service.
+
+```bash
+./simulate build Phase3
+./simulate phase3 --jobs 2
+```
+
+### Phase 2 without mitigation
 
 ```bash
 ./simulate build Phase2

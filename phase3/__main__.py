@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import fcntl
 import hashlib
 import json
 import os
@@ -85,26 +86,73 @@ def run(job):
     print("Completed", folder.relative_to(root), round(meta["runtime_wall_s"], 2), "s", flush=True)
 
 
+def pilot_plan(jobs):
+    return dict(seeds=[0, 1, 2], scenarios=list(PHASE2B_SCENARIOS), policies=["pass", "adaptive"],
+                seconds=150, pilot=True, jobs=jobs, resumable=True)
+
+
+def pending_pilot(root, plan, source):
+    """Validate before moving anything. Preserve partial traces outside the plan."""
+    if plan != pilot_plan(plan.get("jobs")):
+        raise ValueError("Resume requires a Phase 3 pilot from this launcher")
+    jobs, interrupted = [], []
+    for seed in plan["seeds"]:
+        for scenario in plan["scenarios"]:
+            for policy in plan["policies"]:
+                directory = root / policy / f"{seed}-{scenario}"
+                path = directory / "manifest.json"
+                if directory.is_symlink() or directory.parent.is_symlink():
+                    raise ValueError("Cannot resume a symlinked run")
+                if path.is_file():
+                    meta = json.loads(path.read_text())
+                    if any(meta.get(k) != v for k, v in source.items()):
+                        raise ValueError(f"Use the original image and source revisions for {directory}")
+                    if (meta["seed"], meta["scenario"], meta["policy"], meta["seconds"]) != (
+                            seed, scenario, policy, plan["seconds"]):
+                        raise ValueError(f"Unexpected manifest in {directory}")
+                    if meta["status"] == "simulated":
+                        export_run(directory)
+                        continue
+                    if meta["status"] not in ("running", "failed"):
+                        raise ValueError(f"Unknown simulation status in {directory}")
+                ipc = directory.parent / (".ipc-" + directory.name)
+                for item in (directory, ipc):
+                    if item.exists():
+                        interrupted.append(item)
+                jobs.append((root, policy, seed, scenario, plan["seconds"], source))
+    if interrupted:
+        archive = Path(tempfile.mkdtemp(prefix="interrupted-Phase3-", dir=root.parent))
+        for item in interrupted:
+            item.rename(archive / (item.parent.name + "-" + item.name))
+        print("Saved incomplete attempts in", archive, flush=True)
+    return jobs
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--image", default="5g-enabled-ibn-simulation:phase3")
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--scenario", choices=[*PHASE2B_SCENARIOS, "all"], default="mixed")
     parser.add_argument("--seconds", type=int, default=30)
     parser.add_argument("--policies", nargs="+", choices=POLICIES, default=["pass", "adaptive"])
     parser.add_argument("--jobs", type=int, choices=range(1, 7), default=1)
-    parser.add_argument("--pilot", action="store_true", help="3 seeds x 6 scenarios x 2 policies, 150 s")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--pilot", action="store_true", help="3 seeds x 6 scenarios x 2 policies, 150 s")
     parser.add_argument("--simulate-only", action="store_true", help="defer offline verification")
-    parser.add_argument("--analyze", type=Path)
+    mode.add_argument("--analyze", type=Path)
+    mode.add_argument("--resume", type=Path, help="continue an interrupted pilot with matching sources")
+    parser.add_argument("--reference", type=Path, help="original Phase 2B results for PASS checks")
     args = parser.parse_args()
     if not (CODE / "ibn/live.py").is_file():
         parser.error("Set IBN_CODE_DIR to the Phase 3 code checkout")
+    if args.simulate_only and (args.analyze or args.reference):
+        parser.error("--simulate-only cannot be combined with analysis or reference verification")
     if args.analyze:
         root = args.analyze.resolve()
     else:
-        if args.pilot:
+        if args.pilot or args.resume:
             if any(x.split("=")[0] in ("--seconds", "--seed", "--scenario", "--policies") for x in sys.argv):
-                parser.error("--pilot fixes seeds, scenarios, policies and duration")
+                parser.error("Pilot mode fixes seeds, scenarios, policies and duration")
             args.seconds, args.scenario = 150, "all"
         if args.seconds < 10 or not 0 <= args.seed < 1_000_000 or split(args.seed) != "development":
             parser.error("Phase 3 uses development seeds only and at least 10 seconds")
@@ -118,17 +166,29 @@ def main():
         source["live_revision"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=CODE, text=True).strip()
         source["live_sha256"] = hashlib.sha256((CODE / "ibn/live.py").read_bytes()).hexdigest()
         (ROOT / "results").mkdir(exist_ok=True)
-        root = Path(tempfile.mkdtemp(prefix="Phase3-", dir=ROOT / "results"))
+        if args.resume:
+            root = args.resume.resolve()
+        else:
+            root = Path(tempfile.mkdtemp(prefix="Phase3-", dir=ROOT / "results"))
+            plan = pilot_plan(args.jobs) if args.pilot else dict(
+                seeds=seeds, scenarios=scenarios, policies=args.policies, seconds=args.seconds,
+                pilot=False, jobs=args.jobs)
+            (root / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
         print("Experiment:", root, flush=True)
-        plan = dict(seeds=seeds, scenarios=scenarios, policies=args.policies, seconds=args.seconds,
-                    pilot=args.pilot, jobs=args.jobs)
-        (root / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
-        jobs = [(root, p, seed, scenario, args.seconds, source) for seed in seeds
-                for scenario in scenarios for p in args.policies]
-        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            list(pool.map(run, jobs))
+        with (root / "plan.json").open() as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if args.resume:
+                jobs = pending_pilot(root, json.load(lock), source)
+            else:
+                jobs = [(root, p, seed, scenario, args.seconds, source) for seed in seeds
+                        for scenario in scenarios for p in args.policies]
+            with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+                list(pool.map(run, jobs))
     if not args.simulate_only:
-        subprocess.run(invoke("phase3", root), cwd=CODE, check=True)
+        analysis = invoke("phase3", root, "--jobs", str(min(args.jobs, 4)))
+        if args.reference:
+            analysis.extend(["--reference", args.reference.resolve()])
+        subprocess.run(analysis, cwd=CODE, check=True)
 
 
 if __name__ == "__main__":
