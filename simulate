@@ -8,6 +8,7 @@ usage() {
     cat <<'EOF'
 Usage:
   ./simulate build [Phase2|Phase3|Phase3B]
+  ./simulate phase4 --pilot | --resume DIR | --analyze DIR [--jobs N] [--simulate-only]
   ./simulate phase3b [--pilot] [--jobs N] [--seed N] [--seconds N] [--scenario mixed|attack|control|busy|flash|normal]
   ./simulate phase3b --resume DIR | --analyze DIR
   ./simulate phase3 [--seed N] [--seconds N] [--scenario mixed|all|...]
@@ -31,7 +32,7 @@ EOF
 mode=${1:---help}
 case "$mode" in
     help|-h|--help) usage; exit 0 ;;
-    phase3|phase3b)
+    phase3|phase3b|phase4)
         shift
         cd "$repo_dir"
         exec python3 -m "$mode" "$@"
