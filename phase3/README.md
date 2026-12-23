@@ -4,6 +4,8 @@
 
 Yo Phase 3 ma rule-based controller chha. Future detector le risk estimate garnechha, RL le action propose garnechha, ani intent constraints le kun action allowed chha bhanera check garnechha. Ahile classifier, confidence score, reward, trained RL policy wa complete IBN system chhaina.
 
+For the follow-up with two sockets and a shared UE budget, see [Phase 3B](../phase3b/README.md).
+
 ## Pilot results
 
 **Router le attack traffic ghataayo. Tara eutai socket bata genuine ra attack packet aauda genuine packets pani rokiye.** In the mixed case, the share of genuine demand served on actively attacking devices fell in all three seeds. The experiment verifies that the controller changed the network. It leaves genuine service protection as an open problem.

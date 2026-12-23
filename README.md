@@ -2,11 +2,12 @@
 
 Can a controller reduce overload while protecting legitimate users, including busy users and devices sending a mix of genuine and harmful traffic?
 
-**[Phase 3 · Live router control](phase3/README.md)** connects the 5G simulator to a Python controller. It compares doing nothing with temporary per-flow limits during congestion. Read [Phase 2](phase2/README.md) for how we generate and measure traffic and [Phase 2B](phase2/README.md#phase-2b) for TCP uploads and genuine crowds. The current policies are rule-based. The detector, RL policy and full intent layer are future work.
+**[Phase 3B · Same flow vs separate flows](phase3b/README.md)** asks whether a device can keep its ordinary service while sending harmful traffic. We compare no limit, one shared device limit and individual flow limits inside that same device budget. These are rule-based baselines. The detector, RL policy and full intent layer are future work.
 
 | Goal | Where to start |
 |---|---|
-| Run live mitigation or read the pilot findings | [Phase 3 guide](phase3/README.md) |
+| Compare both layouts and see what happens to a compromised UE | [Phase 3B guide](phase3b/README.md) |
+| Revisit the original one-flow mitigation pilot | [Phase 3 guide](phase3/README.md) |
 | Run a short mixed workload | [Quick start](#quick-start) |
 | Compare TCP uploads and UDP application behaviour | [Phase 2B](phase2/README.md#phase-2b) |
 | Understand the results and reviewer concerns | [Phase 2 guide](phase2/README.md) |
@@ -19,7 +20,18 @@ Keep the two checkouts side by side. This repository runs the network and genera
 
 Use Linux x86-64 with Git, Python 3.10+ and [Docker Engine](https://docs.docker.com/engine/install/). Run commands from the repository root. The first build needs internet access. Rebuild after changing simulator sources or configuration.
 
-For a 30-second Phase 3 comparison, keep both repositories available and run the commands below. Open the printed analysis folder and read `paired.csv` for the changes in service.
+For a short Phase 3B comparison, run the six combinations of layout and policy on the same 15-second mixed workload. Open `analysis/overview.csv` in the printed experiment directory. A blank metric means there was no eligible traffic or window.
+
+```bash
+./simulate build Phase3B
+./simulate phase3b --jobs 2
+```
+
+[Reproduce the full 54-run pilot](phase3b/README.md#reproduce-the-pilot) or see [how traffic is generated](phase2/README.md).
+
+### Original Phase 3 comparison
+
+Run the 30-second mixed workload with PASS and the original adaptive controller. Read `analysis/paired.csv` for the changes in service.
 
 ```bash
 ./simulate build Phase3
