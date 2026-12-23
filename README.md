@@ -2,10 +2,13 @@
 
 Can a controller reduce overload while protecting legitimate users, including busy users and devices sending a mix of genuine and harmful traffic?
 
-**[Phase 3B · Same flow vs separate flows](phase3b/README.md)** asks whether a device can keep its ordinary service while sending harmful traffic. We compare no limit, one shared device limit and individual flow limits inside that same device budget. These are rule-based baselines. The detector, RL policy and full intent layer are future work.
+**[Phase 4 · Predict overload one second ahead](phase4/README.md)** uses three seconds of router observations to estimate each device’s risk of exceeding its fair share during congestion. The pilot compares predictions with actual overload and separately checks what happens when a genuine crowd looks identical to an attack. The score triggers no restrictions.
+
+[Phase 3B · Same flow vs separate flows](phase3b/README.md) asks whether a device can keep its ordinary service while sending harmful traffic. We compare no limit, one shared device limit and individual flow limits inside that same device budget. These are rule-based baselines. The RL policy and intent enforcement are future work.
 
 | Goal | Where to start |
 |---|---|
+| Reproduce the 64-run risk pilot and see its limitations | [Phase 4 results](phase4/README.md#what-the-pilot-found) and [commands](phase4/README.md#reproduce) |
 | Compare both layouts and see what happens to a compromised UE | [Phase 3B guide](phase3b/README.md) |
 | Revisit the original one-flow mitigation pilot | [Phase 3 guide](phase3/README.md) |
 | Run a short mixed workload | [Quick start](#quick-start) |
@@ -19,6 +22,8 @@ Can a controller reduce overload while protecting legitimate users, including bu
 Keep the two checkouts side by side. This repository runs the network and generates traffic. `5G-enabled-IBN_code` verifies the raw runs and builds the analysis tables. If the code checkout is elsewhere, set `IBN_CODE_DIR` to its absolute path. The launcher uses its `.venv` when available, otherwise the current Python interpreter.
 
 Use Linux x86-64 with Git, Python 3.10+ and [Docker Engine](https://docs.docker.com/engine/install/). Run commands from the repository root. The first build needs internet access. Rebuild after changing simulator sources or configuration.
+
+For Phase 4, follow the [pinned Python setup and pilot commands](phase4/README.md#reproduce).
 
 For a short Phase 3B comparison, run the six combinations of layout and policy on the same 15-second mixed workload. Open `analysis/overview.csv` in the printed experiment directory. A blank metric means there was no eligible traffic or window.
 
